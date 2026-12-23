@@ -226,9 +226,11 @@
       <nav class="cs-nav" aria-label="Sections">
         <a href="#overview"  data-spy>Overview</a>
         <a href="#brief"     data-spy>Brief</a>
-        <a href="#problem"   data-spy>Problem</a>
+        <a href="#problem"   data-spy>Research</a>
         <a href="#solution"  data-spy>Solution</a>
         <a href="#concept"   data-spy>Concept</a>
+        <a href="#demo" data-spy>Live Demo</a>
+        <a href="#reflection" data-spy>Reflection</a>
         <a href="#thanks"    data-spy>Thanks</a>
       </nav>
       <span class="spark" aria-hidden="true">
@@ -244,16 +246,17 @@
         <div class="ov-grid">
 
           <div class="ov-lead-wrap">
-            <p class="ov-lead">I was invited to a one-day hackathon held by Anthropic and The Metropolitan Museum of Art, at the Met, coinciding with the release of Claude Opus 4.8. Using Claude, I built an experience that delivers that <strong>depth of context</strong> to visitors without pulling them away from the piece in front of them, designed in Figma and brought to life with <strong>Claude Code</strong> for a live demo.</p>
+            <p class="ov-lead">I developed ContextPath with one teammate during a one-day hackathon hosted by Anthropic and The Metropolitan Museum of Art. I conducted visitor research, established the concept, and designed a system for revealing context in layers as visitors explored an artwork. We both worked with Figma MCP and Claude Code to turn the design into a functioning live demo by the end of the day.</p>
           </div>
         </div>
         <div class="media media--hero">
           <img class="shot" src="../assets/work/contextpath-cover.jpg" alt="ContextPath shown on two iPhones — a Met-branded landing screen and a Regal Lion artifact detail page" loading="eager" />
-          <div class="cap">An AI companion that hands a museum visitor the historical context of an artifact, on the spot, without taking their eyes off the piece.</div>
+          <div class="cap">A working demo of layered historical context, designed to support exploration of the artwork in front of the visitor.</div>
         </div>
       <dl class="project-details" aria-label="Project details">
   <div><dt>Role</dt><dd>Lead UX Designer</dd></div>
   <div><dt>Event</dt><dd>Anthropic × The Met</dd></div>
+  <div><dt>Team</dt><dd>Two people</dd></div>
   <div><dt>Tools</dt><dd class="tool-icons"><span class="tool-icon"><img src="../assets/tools/figma.svg" alt="" width="36" height="36"><span class="tool-name">Figma + Figma MCP</span></span><span class="tool-icon"><img src="../assets/tools/claude.svg" alt="" width="36" height="36"><span class="tool-name">Claude Code</span></span></dd></div>
 </dl>
 </section>
@@ -261,30 +264,22 @@
       <!-- BRIEF -->
       <section id="brief" class="cs-sec">
         <div class="sec-tag">The Brief</div>
-        <h2 class="hmw hmw--wide">How might we encourage museum visitors to engage deeper with the Met's <span class="hl">Asian Art collection</span>?</h2>
-        <div class="cs-copy" style="max-width:none;">
-          <p>The Metropolitan Museum of Art in New York City's Asian Art collection contains over <span class="em">34,000 digitized works</span> of art from 4000 BCE to the present day. However, some of the work contains symbols, ideas, or techniques that are unfamiliar to contemporary or non-expert audiences, from calligraphic writing to fantastic beasts.</p>
-          <p>So, the Met invited me to explore ways AI can invite audiences to further engage with this collection, on-site or online. They described this as either creating something in a dialog with a single, detail-rich work, or being inspired by or using data from large swaths of the collection.</p>
-        </div>
+        <h2 class="hmw hmw--wide">Help visitors find a way into unfamiliar work.</h2>
+        <div class="cs-copy" style="max-width:none;"><p>The Met challenged us to explore how AI could deepen engagement with its Asian Art collection, either through a single work or connections across the collection. The collection’s range offered many possible directions, from interpreting symbols to exploring relationships between objects. Within the one-day format, I focused on the moment when a visitor encounters something interesting but doesn’t know enough to begin exploring it.</p></div>
       </section>
 
       <!-- PROBLEM -->
       <section id="problem" class="cs-sec">
-        <div class="sec-tag">Problem</div>
+        <div class="sec-tag">Research</div>
         <div class="sec-grid">
-          <div><h2 class="cs-h">The missing piece: context.</h2></div>
-          <div class="cs-copy" style="max-width:none;">
-            <p>I interviewed four willing participants (two already exploring the Asian Art collection, and two elsewhere in the museum), asking what drew them in, or why they hadn't visited the collection yet, through open-ended, non-leading conversation.</p>
-          </div>
+          <div><h2 class="cs-h">Curiosity needed a starting point.</h2></div>
+          <div class="cs-copy" style="max-width:none;"><p>I interviewed four visitors: two in the Asian Art galleries and two elsewhere in the museum. I asked what drew them to the collection, what felt unfamiliar, and why they had or hadn’t chosen to explore it. These conversations suggested that unfamiliar symbolism and historical references could make the work harder to approach. With a small sample and limited time, I treated this as a direction to explore rather than a conclusion about museum visitors generally.</p></div>
         </div>
 
         <div class="block">
           <div class="media media--bare">
             <img class="shot" src="../assets/work/contextpath-problem.png" alt="Four interview quotes as message bubbles — ‘Once you’re in one area, you get kind of stuck just due to the sheer size.’ · ‘It’s kind of dull.’ · ‘I’m just like…what am I looking at?’ · ‘I’d love to learn about the context in which this existed.’" loading="lazy" />
             <div class="cap">Quotes pulled from on-site interviews about the Asian Art collection specifically.</div>
-          </div>
-          <div class="cs-copy block-copy" style="max-width:none;">
-            <p>Across those conversations the same gap surfaced: people were genuinely curious, but without a frame of reference for the symbolism and history, the works felt <span class="em">harder to approach</span> than the Greek or Roman galleries next door. The interest was there — the context wasn't.</p>
           </div>
         </div>
       </section>
@@ -293,19 +288,14 @@
       <section id="solution" class="cs-sec">
         <div class="sec-tag">Solution</div>
         <div class="sec-grid">
-          <div><h2 class="cs-h">Using Claude integration to provide a depth of context to an artifact without losing face-to-face experience with the piece.</h2></div>
-          <div class="cs-copy" style="max-width:none;">
-            <p>The Asian Arts collection at the museum dates back to 3200–2000 BCE with ritual objects (bi discs) from the Neolithic Liangzhu culture – needless to say, that is a very, very long time ago. Such an incredibly rich and long history exists in all of the artifacts in the collection, yet much of Western society does not understand the context or the history behind the pieces like they might the Greek or Roman collection. So, we decided to bridge that gap by providing that depth of context through Claude and Anthropic's services.</p>
-          </div>
+          <div><h2 class="cs-h">Reveal context in layers, starting with what caught the visitor’s attention.</h2></div>
+          <div class="cs-copy" style="max-width:none;"><p>I designed ContextPath around the piece in front of the visitor, using its label as an entry point into unfamiliar ideas and historical references. The layering system lets visitors move from an initial explanation into deeper context, then discover related works through shared imagery or history. This structure gives them a way to choose how far to explore without presenting all the information at once.</p></div>
         </div>
 
         <div class="block">
           <div class="media media--screen">
             <div class="screen-crop"><video class="shot" src="../assets/work/contextpath-solution.mp4" muted loop autoplay playsinline preload="metadata"></video></div>
             <div class="cap">Scanning the Standing Lion, then following its label into deeper historical context.</div>
-          </div>
-          <div class="cs-copy block-copy" style="max-width:none; margin-top:32px;">
-            <p>The app also pulls from the Met's database of other works that have similar iconography or time in history to encourage engagement with other parts of the museum and highlight that we are, and have always been, all connected despite our geographical place in the world. We see opportunity for a connection to contemporary works as well.</p>
           </div>
         </div>
       </section>
@@ -314,10 +304,8 @@
       <section id="concept" class="cs-sec">
         <div class="sec-tag">Underlying Concept</div>
         <div class="sec-grid">
-          <div><h2 class="cs-h">An accessory to face-to-face experience, not a replacement.</h2></div>
-          <div class="cs-copy">
-            <p>Say a visitor with ContextPath is standing in front of the <span class="em">Standing Lion</span> from the Tang Dynasty, and wants to understand it in the context of when it was made.</p>
-          </div>
+          <div><h2 class="cs-h">Keep the artwork at the center of the experience.</h2></div>
+          <div class="cs-copy" style="max-width:none;"><p>I designed the flow around three steps: scan the piece, unpack its label, and follow a connection to another work. Rather than displaying a substitute image of the artwork, the interface focuses on supporting information. I also explored limiting access to previous entries while visitors were away from the object, intending to keep the experience tied to looking at the work itself. That restriction would need testing to understand whether it supports attention or unnecessarily limits visitors.</p></div>
         </div>
 
         <div class="block">
@@ -330,12 +318,12 @@
             <div class="s">
               <div class="sn">01</div>
               <h4>Scan the piece</h4>
-              <p>The visitor scans the artifact, and Claude pulls from the museum's database to identify exactly what they're looking at.</p>
+              <p>The visitor scans the artifact, and Claude pulls from the museum's database to identify the work.</p>
             </div>
             <div class="s">
               <div class="sn">02</div>
               <h4>Unpack the label</h4>
-              <p>They dig into the key words on its label, in their historical context, to build real understanding of the piece itself.</p>
+              <p>They dig into the key words on its label, in their historical context, to explore the piece’s historical context.</p>
             </div>
             <div class="s">
               <div class="sn">03</div>
@@ -347,22 +335,27 @@
           <div class="media media--bare" style="margin-top:40px;">
             <img class="shot" src="../assets/work/contextpath-logic.png" style="max-width:560px;" alt="The ContextPath logic — a museum label for the Standing Lion gains tappable highlighted terms, then a ‘search similar’ action expands a key word into a richer Regal Lion explanation about lions in East Asian culture, the Silk Road, and the Tang dynasty" loading="lazy" />
           </div>
-
-          <div class="cs-copy block-copy" style="max-width:none;">
-            <p>Crucially, visitors <span class="em">cannot view the piece through their phone</span>, and cannot revisit information for past pieces unless they're standing in front of them. This way, the experience never replaces the significance of face-to-face connection with artifacts in the museum.</p>
-            <p>AI in art and museum spaces often draws public pushback. So while it's no secret that the scan and database are powered by Claude, that stays <span class="em">discreet</span> (a quiet path into deeper knowledge, for the greater good, far less likely to invite controversy).</p>
-          </div>
         </div>
       </section>
 
-      <!-- THANKS -->
-      <section id="thanks" class="cs-sec">
-        <div class="sec-tag">Finally…</div>
-        <h2 class="cs-h refl-h">Thank you to Team Anthropic and the Met.</h2>
-        <p class="thanks" style="max-width:none;">I'd like to close by extending my heartfelt thanks to the two remarkable institutions that made this project possible.</p>
-        <p class="thanks" style="max-width:none;">To the team at <span class="em">Anthropic</span> — thank you for building tools that genuinely expand what's creatively and intellectually possible, and for bringing them into spaces like this one. Beyond the technology, the conversations I got to have with people from the Anthropic team on the day were so thoughtful, generous, and genuinely inspiring. Your support throughout the hackathon, and your belief that AI can be a meaningful collaborator in the arts, made all the difference.</p>
-        <p class="thanks" style="max-width:none;">To <span class="em">The Metropolitan Museum of Art</span> — thank you for opening your doors, your collection, and your curiosity to us. There is something quietly profound about being invited to think about the future inside one of the world's great temples to human creativity.</p>
+      <section id="demo" class="cs-sec">
+        <div class="sec-tag">From Concept to Demo</div>
+        <h2 class="cs-h">Make the full interaction work within one day.</h2>
+        <div class="cs-copy" style="max-width:none;"><p>With the concept and layering system defined, my teammate and I worked with Figma MCP and Claude Code to build the live demo. The complete flow worked as intended, taking the project beyond static screens into an experience we could demonstrate. That functioning demo was our outcome for the hackathon.</p></div>
       </section>
+
+      <section id="reflection" class="cs-sec">
+        <div class="sec-tag">Reflection</div>
+        <h2 class="cs-h">Making the flow work was the first step; understanding its effect on attention comes next.</h2>
+        <div class="cs-copy" style="max-width:none;"><p>ContextPath brought together visitor research, interaction design, and implementation within a single day. I translated the research into a layered experience, then worked alongside my teammate to carry that structure into the live demo. We demonstrated that the flow worked; the next step would be testing whether it helps visitors understand and notice more in the artwork while keeping their attention on the piece.</p></div>
+      </section>
+
+      <section id="thanks" class="cs-sec">
+        <div class="sec-tag">Acknowledgment</div>
+        <h2 class="cs-h">Thank you to the teams at Anthropic and The Met.</h2>
+        <div class="cs-copy" style="max-width:none;"><p>Thank you to the teams at Anthropic and The Metropolitan Museum of Art for hosting the hackathon and sharing their time, collection knowledge, and feedback.</p></div>
+      </section>
+
     </main>
 <footer class="portfolio-footer portfolio-footer--project" aria-label="Contact">
   <span class="portfolio-footer__copyright">© Diana Chalakova 2026</span>
