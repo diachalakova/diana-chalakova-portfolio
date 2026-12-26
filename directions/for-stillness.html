@@ -138,7 +138,6 @@
   .block-copy { max-width: 48ch; margin-top: 22px; }
   .block-copy--full { max-width: none; }
   .subhead { font-family: var(--display); font-weight: 600; font-size: clamp(18px,1.7vw,23px); letter-spacing: -0.01em; margin: 0 0 14px; }
-  .pcount { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--forest); margin: 0 0 8px; }
 
   /* problem statement / HMW */
   .hmw { font-family: var(--display); font-weight: 600; font-size: clamp(24px,2.7vw,38px); line-height: 1.18; letter-spacing: -0.015em; margin: 0 0 40px; max-width: 20ch; color: var(--ink); }
@@ -160,14 +159,6 @@
     font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.02em; color: var(--taupe);
     border: 1px solid var(--hair); border-radius: 999px; padding: 6px 12px; background: #fff;
   }
-
-  /* final product — four chapters */
-  .chapters { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--hair); border: 1px solid var(--hair); border-radius: 16px; overflow: hidden; margin-top: 36px; }
-  @media (max-width: 640px) { .chapters { grid-template-columns: 1fr; } }
-  .chapter { background: #fff; padding: 30px 34px 34px; display: flex; flex-direction: column; gap: 10px; }
-  .chapter .cn { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; color: var(--forest); }
-  .chapter h4 { font-family: var(--display); font-weight: 700; font-size: clamp(20px,2vw,26px); letter-spacing: -0.015em; line-height: 1.08; margin: 0; color: var(--ink); }
-  .chapter p { font-size: 15.5px; line-height: 1.55; margin: 0; color: var(--taupe); }
 
   /* externally-hosted walkthrough video */
   .vid-note { font-size: 15px; line-height: 1.62; color: #2c2722; margin: 22px 0 18px; }
@@ -305,22 +296,19 @@
         <div class="cs-copy"><p>My research involved 15 participants. Their responses to the pop-ups guided my assessment of whether each mechanism was appropriate for its topic and communicated the intended message.</p></div>
 
         <div class="block">
-          <p class="pcount">Prototype 01</p>
-          <h3 class="subhead">Find out what prompts a response.</h3>
+          <h3 class="subhead">Prototype 1: Find out what prompts a response</h3>
           <div class="cs-copy block-copy block-copy--full"><p>I began with a small hand-drawn booklet containing direct questions and references to social-media culture. Readers responded particularly strongly to a data visualization, which prompted surprise and conversation. They also valued holding a physical book, giving me a reason to continue exploring the format.</p></div>
           <div class="media media--white"><img class="shot" src="../assets/work/stillness-proto1.jpg" alt="Prototype 1 — a small hand-drawn, hand-written booklet with direct questions and a remaining-life-time visualization" width="2076" height="1334" loading="lazy" /></div>
         </div>
 
         <div class="block">
-          <p class="pcount">Prototype 02</p>
-          <h3 class="subhead">Test the experience of a bound book.</h3>
+          <h3 class="subhead">Prototype 2: Test the experience of a bound book</h3>
           <div class="cs-copy block-copy block-copy--full"><p>I built a hand-bound prototype with printed layouts and pop-ups to explore page flow and physical engagement. Because the text was still placeholder copy, I explained the intended subject matter during testing; this let me explore reactions to the format, but not whether the writing communicated effectively on its own.</p></div>
           <div class="media media--white"><img class="shot" src="../assets/work/stillness-proto2.jpg" alt="Prototype 2 — the first hand-bound book with InDesign prints glued in, including a Midjourney illustration and gold reflective spread" width="2200" height="1131" loading="lazy" /></div>
         </div>
 
         <div class="block">
-          <p class="pcount">Prototype 03</p>
-          <h3 class="subhead">Design around the mechanics.</h3>
+          <h3 class="subhead">Prototype 3: Design around the mechanics</h3>
           <div class="cs-copy block-copy block-copy--full"><p>The third prototype focused on construction rather than reader testing. In the mechanisms I was developing, a pop-up required adjacent pages to be reserved and glued together, which affected the space available for text. I worked through the placement of each mechanism and adjusted the surrounding layouts so the physical structure and content could function together.</p></div>
           <div class="media media--white"><img class="shot" src="../assets/work/stillness-proto3.jpg" alt="Prototype 3 — annotated page layouts working out where each pop-up sits and how text moves to accommodate it" width="2050" height="1340" loading="lazy" /></div>
         </div>
@@ -350,29 +338,6 @@
           <span class="play"><i></i></span>
           <span class="vp-bar"><span>Full walkthrough film</span><span>Watch on Google Drive <span class="ar">↗</span></span></span>
         </a>
-
-        <div class="chapters">
-          <div class="chapter">
-            <div class="cn">Ch. 01 — Dopamine</div>
-            <h4>The Rewiring of Our Brains</h4>
-            <p>An introduction to reward systems and their relationship with technology use.</p>
-          </div>
-          <div class="chapter">
-            <div class="cn">Ch. 02 — Story</div>
-            <h4>The Universal Experience</h4>
-            <p>A short fictional story drawn from user interviews, exploring familiar experiences of distraction.</p>
-          </div>
-          <div class="chapter">
-            <div class="cn">Ch. 03 — Attention</div>
-            <h4>The Architecture of Distraction</h4>
-            <p>An exploration of fragmented attention and the systems designed to hold our focus.</p>
-          </div>
-          <div class="chapter">
-            <div class="cn">Ch. 04 — Action</div>
-            <h4>Intentional Interaction</h4>
-            <p>A brief history of interaction, ending with an invitation to make active, deliberate choices.</p>
-          </div>
-        </div>
       </section>
 
       <!-- REFLECTION -->
