@@ -80,13 +80,6 @@
   .sec-grid .cs-copy { max-width: 70ch; }
   @media (max-width: 860px) { .sec-grid { gap: 16px; } }
 
-  /* reflection: full-width caption + copy */
-  .cs-h.refl-h { margin-bottom: 52px; text-wrap: balance; }
-  .refl-copy { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
-  .refl-copy .col p { margin-top: 0; }
-  .refl-copy .col p + p { margin-top: 18px; }
-  @media (max-width: 860px) { .refl-copy { grid-template-columns: 1fr; gap: 18px; } }
-
   .cs-h { font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; line-height: 1.04; margin: 0; font-size: clamp(26px, 3vw, 42px); }
   .cs-main p { font-size: 15px; line-height: 1.62; margin: 0 0 18px; color: #2c2722; }
   .cs-main p:last-child { margin-bottom: 0; }
@@ -129,10 +122,6 @@
   .media--bare img.shot { width: auto; max-width: 620px; margin: 0 auto; }
   .media--bare .cap { border-top: none; background: transparent; text-align: center; padding-top: 14px; }
 
-  /* contained studio photo — no panel, no outline, smaller */
-  .media--photo { background: transparent; border: none; border-radius: 0; overflow: visible; }
-  .media--photo img.shot { width: auto; max-width: 100%; max-height: 380px; margin: 0 auto; display: block; }
-  .media--photo .cap { border-top: none; background: transparent; text-align: center; padding-top: 14px; }
 
   /* solution: phone-screen video on white, cropped to the device bezel */
   .media--screen { background: transparent; border: none; border-radius: 0; overflow: visible; margin: 40px auto; max-width: 332px; }
@@ -163,13 +152,6 @@
   .defn .dt { font-family: var(--display); font-weight: 700; font-size: clamp(19px,2vw,24px); letter-spacing: -0.01em; line-height: 1.25; margin: 0 0 14px; color: var(--ink); }
   .defn p { font-size: 15.5px; line-height: 1.55; margin: 0; color: var(--taupe); }
 
-  /* numbered concept steps */
-  .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 30px 44px; margin-top: 14px; }
-  .steps .s { border-top: 1px solid var(--hair); padding-top: 14px; }
-  .steps .s .sn { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: var(--bright); margin-bottom: 10px; }
-  .steps .s h4 { font-family: var(--display); font-weight: 600; font-size: 18px; letter-spacing: -0.01em; margin: 0 0 8px; }
-  .steps .s p { font-size: 15.5px; line-height: 1.55; margin: 0; color: var(--taupe); }
-  @media (max-width: 640px) { .steps { grid-template-columns: 1fr; gap: 22px; } }
 
   .thanks { font-size: 16px; line-height: 1.6; color: var(--ink-soft); margin: 36px 0 0; max-width: 72ch; }
   .thanks + .thanks { margin-top: 18px; }
@@ -211,6 +193,19 @@
     .cs-nav a.active { background: rgba(184,92,56,0.12); color: var(--bright); }
     .cs-main { padding: 40px 24px 0; }
   }
+
+  /* Pair research and concept copy with their supporting visuals. */
+  :is(#problem, #concept) .media--bare img.shot { width:100%; }
+  #solution .media--screen { margin-inline:auto; }
+  #solution .sec-grid .cs-copy, #concept .sec-grid .cs-copy { max-width:none; }
+  @media (min-width:761px) {
+    :is(#problem, #concept) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:clamp(32px,5vw,64px); }
+    :is(#problem, #concept) .sec-tag { grid-column:1 / -1; }
+    :is(#problem, #concept) .sec-grid { max-width:none; }
+    :is(#problem, #concept) .block { margin:0; align-self:center; }
+    :is(#problem, #concept) .media { margin:0; }
+    #solution .sec-grid { max-width:100%; }
+  }
 </style>
 <link rel="stylesheet" href="../styles/case-study-v1-5.css?v=mobile-no-back">
 <link rel="stylesheet" href="../styles/footer.css?v=project-footer-layer" />
@@ -235,7 +230,6 @@
         <a href="#solution"  data-spy>Solution</a>
         <a href="#concept"   data-spy>Concept</a>
         <a href="#demo" data-spy>Live Demo</a>
-        <a href="#reflection" data-spy>Reflection</a>
         <a href="#thanks"    data-spy>Thanks</a>
       </nav>
     </aside>
@@ -311,30 +305,7 @@
         </div>
 
         <div class="block">
-          <div class="media media--photo">
-            <img class="shot" src="../assets/work/contextpath-lion.jpg" alt="The Standing Lion, Tang dynasty (618–907), 8th century — a stone guardian lion with open mouth and flame-shaped tail on a carved plinth" width="1196" height="1400" loading="lazy" />
-            <div class="cap">A visitor stands before the Standing Lion from the Tang Dynasty and wants to know more.</div>
-          </div>
-
-          <div class="steps">
-            <div class="s">
-              <div class="sn">01</div>
-              <h4>Scan the piece</h4>
-              <p>The visitor scans the artifact, and Claude pulls from the museum's database to identify the work.</p>
-            </div>
-            <div class="s">
-              <div class="sn">02</div>
-              <h4>Unpack the label</h4>
-              <p>They dig into the key words on its label, in their historical context, to explore the piece’s historical context.</p>
-            </div>
-            <div class="s">
-              <div class="sn">03</div>
-              <h4>Follow the thread</h4>
-              <p>This can continue as long as it stays interesting, surfacing related works elsewhere in the museum along the way.</p>
-            </div>
-          </div>
-
-          <div class="media media--bare" style="margin-top:40px;">
+          <div class="media media--bare">
             <img class="shot" src="../assets/work/contextpath-logic.png" style="max-width:560px;" alt="The ContextPath logic — a museum label for the Standing Lion gains tappable highlighted terms, then a ‘search similar’ action expands a key word into a richer Regal Lion explanation about lions in East Asian culture, the Silk Road, and the Tang dynasty" width="1600" height="1457" loading="lazy" />
           </div>
         </div>
@@ -344,12 +315,6 @@
         <div class="sec-tag">From Concept to Demo</div>
         <h2 class="cs-h">Make the full interaction work within one day.</h2>
         <div class="cs-copy"><p>With the concept and layering system defined, my teammate and I worked with Figma MCP and Claude Code to build the live demo. The complete flow worked as intended, taking the project beyond static screens into an experience we could demonstrate. That functioning demo was our outcome for the hackathon.</p></div>
-      </section>
-
-      <section id="reflection" class="cs-sec">
-        <div class="sec-tag">Reflection</div>
-        <h2 class="cs-h">Making the flow work was the first step; understanding its effect on attention comes next.</h2>
-        <div class="cs-copy"><p>ContextPath brought together visitor research, interaction design, and implementation within a single day. I translated the research into a layered experience, then worked alongside my teammate to carry that structure into the live demo. We demonstrated that the flow worked; the next step would be testing whether it helps visitors understand and notice more in the artwork while keeping their attention on the piece.</p></div>
       </section>
 
       <section id="thanks" class="cs-sec">
