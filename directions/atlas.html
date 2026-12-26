@@ -49,7 +49,7 @@
   .cs-sec:first-of-type { padding-top: 31px; }
   .cs-sec:last-of-type { padding-bottom: 80px; }
   .cs-sec > *:first-child { margin-top: 0; }
-  .cs-sec > *:last-child, .cs-sec > *:last-child *:last-child { margin-bottom: 0; }
+  .cs-sec > *:last-child { margin-bottom: 0; }
 
   .sec-tag { display: flex; align-items: center; gap: 20px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--taupe); margin-bottom: 44px; }
   .sec-tag::after { content: ""; flex: 1; height: 1px; background: var(--hair); }
@@ -302,18 +302,34 @@
     .cs-nav a.active { background: rgba(91,36,191,0.1); color: var(--bright); }
     .cs-main { padding: 40px 24px 0; }
   }
+  .feature .fp img { height:auto; }
+  .legend { margin:0; padding:0; }
+  .chart-card { min-width:0; }
+  .bars { min-height:168px; }
+  @media(max-width:520px) {
+    .donut-wrap { flex-direction:column; }
+    .chart-card { padding:20px 16px; }
+    .bars { gap:6px; }
+    .wf-grid { grid-template-columns:minmax(0, 1fr); gap:24px; }
+    .wf-col { width:min(100%, 250px); justify-self:center; }
+  }
 </style>
 <link rel="stylesheet" href="../styles/case-study-v1-5.css?v=mobile-no-back">
 <link rel="stylesheet" href="../styles/footer.css?v=project-footer-layer" />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&amp;display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../styles/page-background.css?v=1" />
+<link rel="stylesheet" href="../styles/study-layout.css">
 </head>
 <body data-screen-label="Case study / Atlas" >
 <div id="cursor"></div>
+  <header class="study-header">
+    <nav aria-label="Main navigation">
+      <a href="../index.html" aria-label="Diana C home">Diana C</a>
+      <a href="../About.html">About</a>
+    </nav>
+  </header>
   <div class="cs-layout">
-    <!-- LEFT RAIL -->
     <aside class="cs-side">
-      <a class="back" href="../index.html" aria-label="Back to all work"><svg class="back-arrow" width="38" height="28" viewBox="0 0 33 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M30 12H4m7-7-7 7 7 7"/></svg></a>
       <nav class="cs-nav" aria-label="Sections">
         <a href="#overview"   data-spy>Overview</a>
         <a href="#problem"    data-spy>Problem</a>
@@ -336,7 +352,7 @@
           </div>
         </div>
         <div class="media hero-media">
-          <img src="../assets/work/atlas-hero.png" alt="The Atlas app shown on two iPhones — a campus discovery home screen and a Gallagher Law Library detail page" fetchpriority="high" decoding="async" />
+          <img width="1400" height="1123" src="../assets/work/atlas-hero.png" alt="The Atlas app shown on two iPhones — a campus discovery home screen and a Gallagher Law Library detail page" fetchpriority="high" decoding="async" />
         </div>
       <dl class="project-details" aria-label="Project details">
   <div><dt>Timeline</dt><dd>Jan 2023 – Aug 2024</dd></div>
@@ -439,7 +455,7 @@
 
         <!-- AI CHATBOT FEATURE -->
         <div class="feature">
-          <div class="fp"><img src="../assets/work/atlas-chatbot.png" alt="The Atlas Bot chat — a student asks for a place to study with 5 people and the bot suggests Suzzalo Library study rooms and Allen North balconies" loading="lazy" /></div>
+          <div class="fp"><img src="../assets/work/atlas-chatbot.png" alt="The Atlas Bot chat — a student asks for a place to study with 5 people and the bot suggests Suzzalo Library study rooms and Allen North balconies" width="1710" height="3460" loading="lazy" /></div>
           <div>
             <span class="pill-tag">An early bet · 2023</span>
             <h3>A conversational way in, before AI chat was everywhere.</h3>
@@ -475,9 +491,9 @@
             <p>The four pillars each open into their own themed home, full of real, student-shot imagery. Every place has a detail page with crowd-sourced tags and friend reviews, plus a review flow built to make contributing fast.</p>
           </div>
           <div class="phones">
-            <div class="phone"><img src="../assets/work/atlas-study.png" alt="Atlas study tab — cafes with wifi nearby, study with friends, quiet places" loading="lazy" /><span class="pc">Study</span></div>
-            <div class="phone"><img src="../assets/work/atlas-leisure.png" alt="Atlas leisure tab — no class sunny weather, shopping, night out" loading="lazy" /><span class="pc">Leisure</span></div>
-            <div class="phone"><img src="../assets/work/atlas-eat.png" alt="Atlas eat tab — alumni owned, ave classics, hidden gems" loading="lazy" /><span class="pc">Eat</span></div>
+            <div class="phone"><img src="../assets/work/atlas-study.png" alt="Atlas study tab — cafes with wifi nearby, study with friends, quiet places" width="1710" height="3460" loading="lazy" /><span class="pc">Study</span></div>
+            <div class="phone"><img src="../assets/work/atlas-leisure.png" alt="Atlas leisure tab — no class sunny weather, shopping, night out" width="1710" height="3460" loading="lazy" /><span class="pc">Leisure</span></div>
+            <div class="phone"><img src="../assets/work/atlas-eat.png" alt="Atlas eat tab — alumni owned, ave classics, hidden gems" width="1710" height="3460" loading="lazy" /><span class="pc">Eat</span></div>
           </div>
         </div>
 
@@ -487,9 +503,9 @@
             <p>Each location carries student-added tags ("Outlets," "Lots of Space," "Boba and Coffee") and friend reviews scored by what actually matters: drinks, ambiance, group-friendliness. The same template flexes from a cafe to a campus club.</p>
           </div>
           <div class="phones">
-            <div class="phone"><img src="../assets/work/atlas-detail-cafe.png" alt="Sip House Cafe detail page — popular tags and friend reviews with a 'have you been?' button" loading="lazy" /><span class="pc">Cafe detail</span></div>
-            <div class="phone"><img src="../assets/work/atlas-detail-club.png" alt="Anti Cinema Cinema Club detail page — meeting time, RSO description, tags, and upcoming events" loading="lazy" /><span class="pc">Club / RSO detail</span></div>
-            <div class="phone"><img src="../assets/work/atlas-favorites.png" alt="Atlas favorites tab — saved places organized by study, leisure, and eat" loading="lazy" /><span class="pc">Favorites</span></div>
+            <div class="phone"><img src="../assets/work/atlas-detail-cafe.png" alt="Sip House Cafe detail page — popular tags and friend reviews with a 'have you been?' button" width="1710" height="3460" loading="lazy" /><span class="pc">Cafe detail</span></div>
+            <div class="phone"><img src="../assets/work/atlas-detail-club.png" alt="Anti Cinema Cinema Club detail page — meeting time, RSO description, tags, and upcoming events" width="1710" height="3460" loading="lazy" /><span class="pc">Club / RSO detail</span></div>
+            <div class="phone"><img src="../assets/work/atlas-favorites.png" alt="Atlas favorites tab — saved places organized by study, leisure, and eat" width="1710" height="3460" loading="lazy" /><span class="pc">Favorites</span></div>
           </div>
         </div>
 
@@ -499,9 +515,9 @@
             <p>A tag-first review flow keeps contributing quick, and a small moment of delight closes the loop. The profile gives every student a home for their reviews and the people they follow.</p>
           </div>
           <div class="phones">
-            <div class="phone"><img src="../assets/work/atlas-review.png" alt="Review screen — selectable popular tags and an image upload area, with a submit review button" loading="lazy" /><span class="pc">Leave a review</span></div>
-            <div class="phone"><img src="../assets/work/atlas-review-posted.png" alt="Success screen — 'Your review is posted' with a rocket emoji" loading="lazy" /><span class="pc">Posted</span></div>
-            <div class="phone"><img src="../assets/work/atlas-profile.png" alt="Clara Adams profile — University of Washington, 22 reviews, 158 following, and recently reviewed places" loading="lazy" /><span class="pc">Profile</span></div>
+            <div class="phone"><img src="../assets/work/atlas-review.png" alt="Review screen — selectable popular tags and an image upload area, with a submit review button" width="1710" height="3460" loading="lazy" /><span class="pc">Leave a review</span></div>
+            <div class="phone"><img src="../assets/work/atlas-review-posted.png" alt="Success screen — 'Your review is posted' with a rocket emoji" width="1710" height="3460" loading="lazy" /><span class="pc">Posted</span></div>
+            <div class="phone"><img src="../assets/work/atlas-profile.png" alt="Clara Adams profile — University of Washington, 22 reviews, 158 following, and recently reviewed places" width="1710" height="3460" loading="lazy" /><span class="pc">Profile</span></div>
           </div>
         </div>
       </section>
@@ -544,7 +560,7 @@
             <p class="pc"><b>02 · Structure</b>Pill tabs for the four pillars, themed rows, persistent bottom nav.</p>
           </div>
           <div class="wf-col">
-            <div class="phone" style="padding:0; border:none; background:none;"><img src="../assets/work/atlas-study.png" alt="The finished Atlas study home — cafes with wifi, study with friends, and quiet places" loading="lazy" style="border-radius:18px;" /></div>
+            <div class="phone" style="padding:0; border:none; background:none;"><img src="../assets/work/atlas-study.png" alt="The finished Atlas study home — cafes with wifi, study with friends, and quiet places" width="1710" height="3460" loading="lazy" style="border-radius:18px;" /></div>
             <p class="pc"><b>03 · Final</b>The final prototype's discovery screen, branded and full of real campus imagery.</p>
           </div>
         </div>
@@ -556,7 +572,7 @@
             <p>To keep a 15+ feature prototype coherent (and easy to replicate per campus), I built a compact system: a bold electric-purple primary, supporting blues, and a clear type hierarchy.</p>
           </div>
           <div class="media media--white" style="border:1px solid var(--hair-soft); background:#fff;">
-            <img class="shot" src="../assets/work/atlas-styleguide.png" alt="The Atlas style guide — ATLAS wordmark, Public Sans and Poppins type specimens, the type scale (Poppins, Baloo Bhaina 2, Nunito), and the primary purple, periwinkle, navy, and dark neutrals palette" loading="lazy" />
+            <img class="shot" src="../assets/work/atlas-styleguide.png" alt="The Atlas style guide — ATLAS wordmark, Public Sans and Poppins type specimens, the type scale (Poppins, Baloo Bhaina 2, Nunito), and the primary purple, periwinkle, navy, and dark neutrals palette" width="4924" height="3952" loading="lazy" />
           </div>
         </div>
       </section>
@@ -564,8 +580,8 @@
       <!-- REFLECTION -->
       <section id="reflection" class="cs-sec" data-screen-label="Atlas / Reflection">
         <div class="sec-tag">Reflection</div>
-        <h2 class="cs-h" style="width:100%; max-width:none; margin-bottom:44px;">Designing a product, and pitching it.</h2>
-        <div class="cs-copy" style="max-width:none;">
+        <h2 class="cs-h">Designing a product, and pitching it.</h2>
+        <div class="cs-copy">
           <p>As the only designer on a pre-seed team, Atlas taught me to design with two audiences in mind at once: the student who needs to find a late-night study spot, and the investor who needs to believe in a business.</p>
           <p>I'm proudest of two things. First, the early bet on a conversational AI assistant, made when chat interfaces were still novel. Second, designing Atlas to be genuinely <span class="em">replicable</span>: a geo-lock framework that could stand up a new hub for any campus, or any company, in minutes.</p>
           <p>We ultimately never launched Atlas, but being the sole designer meant owning the whole arc: research synthesis, information architecture, brand, UI, and the story we told on stage. It's the project that taught me how much design can carry when it's also the pitch.</p>
@@ -584,36 +600,8 @@
 </footer>
 </div>
 
-  <script>
-    var links = Array.prototype.slice.call(document.querySelectorAll('.cs-nav a[data-spy]'));
-    var map = {};
-    links.forEach(function (l) { map[l.getAttribute('href').slice(1)] = l; });
-    var sections = Array.prototype.slice.call(document.querySelectorAll('.cs-sec'));
-    var current = null;
-    function setActive(id) {
-      if (id === current) return;
-      current = id;
-      links.forEach(function (l) { l.classList.remove('active'); });
-      if (map[id]) map[id].classList.add('active');
-    }
-    function onScroll() {
-      var probe = window.scrollY + window.innerHeight * 0.3;
-      var id = sections[0].id;
-      for (var i = 0; i < sections.length; i++) {
-        if (sections[i].offsetTop <= probe) id = sections[i].id; else break;
-      }
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
-        id = sections[sections.length - 1].id;
-      }
-      setActive(id);
-    }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    onScroll();
-  </script>
-
 <script src="../js/cursor.js"></script>
-<script src="../js/project-back.js?v=2"></script>
+<script src="../js/study-navigation.js"></script>
 
 </body>
 </html>

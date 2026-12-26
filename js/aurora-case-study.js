@@ -1,25 +1,3 @@
-(() => {
-  const links = [...document.querySelectorAll('.cs-nav a[data-spy]')];
-  const sections = links.map(link => document.querySelector(link.hash));
-  function updateSection() {
-    const probe = window.scrollY + window.innerHeight * .3;
-    let active = sections[0];
-    for (const section of sections) {
-      if (section.getBoundingClientRect().top + window.scrollY <= probe) active = section;
-    }
-    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) active = sections.at(-1);
-    for (const link of links) {
-      const selected = link.hash === '#' + active.id;
-      link.classList.toggle('active', selected);
-      if (selected) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    }
-  }
-  window.addEventListener('scroll', updateSection, { passive:true });
-  window.addEventListener('resize', updateSection);
-  updateSection();
-})();
-
 // Once a preview is fully visible, route vertical scrolling through its content.
 // Pause at entry and exit before handing scrolling between the page and preview.
 (() => {
@@ -128,19 +106,4 @@
     const steps = { ArrowDown:40, ArrowUp:-40, PageDown:window.innerHeight * .8, PageUp:-window.innerHeight * .8, ' ':window.innerHeight * .8 * (event.shiftKey ? -1 : 1) };
     if (steps[event.key] && route(steps[event.key])) event.preventDefault();
   });
-})();
-
-// Lift the fixed navigation as the contact footer enters the viewport.
-(() => {
-  const footer = document.querySelector('.portfolio-footer--project');
-  const rail = document.querySelector('.cs-side');
-  if (!footer || !rail) return;
-  const updateFooter = () => {
-    const reveal = Math.max(0, window.innerHeight - footer.getBoundingClientRect().top);
-    rail.style.setProperty('--footer-reveal', `${reveal}px`);
-  };
-  window.addEventListener('scroll', updateFooter, { passive:true });
-  window.addEventListener('resize', updateFooter);
-  new ResizeObserver(updateFooter).observe(document.body);
-  updateFooter();
 })();

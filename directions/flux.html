@@ -67,7 +67,7 @@
   .cs-sec:last-of-type { padding-bottom: 80px; }
   /* equal spacing between sections: neutralize leading/trailing child margins */
   .cs-sec > *:first-child { margin-top: 0; }
-  .cs-sec > *:last-child, .cs-sec > *:last-child *:last-child { margin-bottom: 0; }
+  .cs-sec > *:last-child { margin-bottom: 0; }
 
   .sec-tag {
     display: flex; align-items: center; gap: 20px;
@@ -224,13 +224,18 @@
 <link rel="stylesheet" href="../styles/footer.css?v=project-footer-layer" />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&amp;display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../styles/page-background.css?v=1" />
+<link rel="stylesheet" href="../styles/study-layout.css">
 </head>
 <body data-screen-label="Case study / Flux" >
 <div id="cursor"></div>
+  <header class="study-header">
+    <nav aria-label="Main navigation">
+      <a href="../index.html" aria-label="Diana C home">Diana C</a>
+      <a href="../About.html">About</a>
+    </nav>
+  </header>
   <div class="cs-layout">
-    <!-- LEFT RAIL -->
     <aside class="cs-side">
-      <a class="back" href="../index.html" aria-label="Back to all work"><svg class="back-arrow" width="38" height="28" viewBox="0 0 33 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M30 12H4m7-7-7 7 7 7"/></svg></a>
       <nav class="cs-nav" aria-label="Sections">
         <a href="#overview"     data-spy>Overview</a>
         <a href="#problem"      data-spy>Problem</a>
@@ -240,9 +245,6 @@
         <a href="#ideation"     data-spy>Iteration</a>
         <a href="#reflection"   data-spy>Reflection</a>
       </nav>
-      <span class="spark" aria-hidden="true">
-        <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M13 2 C13 8 13 8 13 13 M13 13 C13 18 13 18 13 24 M2 13 C8 13 8 13 13 13 M13 13 C18 13 18 13 24 13"/></svg>
-      </span>
     </aside>
 
     <!-- MAIN -->
@@ -256,7 +258,7 @@
           </div>
         </div>
         <div class="media">
-          <video class="shot" src="../assets/brand/web/home-flux.mp4" muted loop autoplay playsinline preload="metadata" style="display:block;width:100%;height:auto;"></video>
+          <video width="1920" height="1080" class="shot" src="../assets/brand/web/home-flux.mp4" muted loop autoplay playsinline preload="metadata" style="display:block;width:100%;height:auto;"></video>
           <div class="cap">The publicly launched Design &amp; Technology thesis exhibition site.</div>
         </div>
         <dl class="project-details" aria-label="Project details">
@@ -294,14 +296,14 @@
         <div class="block">
           <h3 class="subhead">People: Student bio, thesis summary, and more projects</h3>
           <div class="media">
-            <video class="shot" src="../assets/brand/web/people-flux.mp4" muted loop autoplay playsinline preload="metadata" style="display:block;width:100%;height:auto;"></video>
+            <video width="1920" height="1080" class="shot" src="../assets/brand/web/people-flux.mp4" muted loop autoplay playsinline preload="metadata" style="display:block;width:100%;height:auto;"></video>
           </div>
         </div>
 
         <div class="block">
           <h3 class="subhead">Project: Abstract, categories, faculty, description</h3>
           <div class="media">
-            <video class="shot" src="../assets/brand/web/project-flux.mp4" muted loop autoplay playsinline preload="metadata" style="display:block;width:100%;height:auto;"></video>
+            <video width="1280" height="720" class="shot" src="../assets/brand/web/project-flux.mp4" muted loop autoplay playsinline preload="metadata" style="display:block;width:100%;height:auto;"></video>
           </div>
         </div>
 
@@ -318,7 +320,7 @@
           </div>
         </div>
         <div class="media media--pad">
-          <img class="shot" src="../assets/brand/web/information-architecture.png" alt="Information architecture, before and after the restructure" loading="lazy" />
+          <img class="shot" src="../assets/brand/web/information-architecture.png" alt="Information architecture, before and after the restructure" width="7198" height="2674" loading="lazy" />
           <div class="cap">The revised structure removes the redundant Events destination and separates People from Projects by visitor intent.</div>
         </div>
       </section>
@@ -342,7 +344,7 @@
           <div><div class="chip" style="background:#2F2D29;"></div><div class="nm">Charcoal</div><div class="hex">#2F2D29</div></div>
         </div>
         <div class="media">
-          <img class="shot" src="../assets/brand/web/flux-visual-system.jpg" alt="Flux visual system showing the logo, grid, typography rules, and circle elements" loading="lazy" decoding="async" />
+          <img class="shot" src="../assets/brand/web/flux-visual-system.jpg" alt="Flux visual system showing the logo, grid, typography rules, and circle elements" width="2522" height="6500" loading="lazy" decoding="async" />
           <div class="cap">One system connects the logo, square-cell grid, typography, and circle interactions across every page type.</div>
         </div>
       </section>
@@ -360,21 +362,21 @@
         <div class="block">
           <h3 class="subhead">Wireframe</h3>
           <div class="media media--inset" style="background:#F2F2F2;">
-            <img class="shot" src="../assets/work/flux-wireframe.png" alt="Flux wireframe, with dots acting as holes that reveal a bottom layer" loading="lazy" />
+            <img class="shot" src="../assets/work/flux-wireframe.png" alt="Flux wireframe, with dots acting as holes that reveal a bottom layer" width="1800" height="1280" loading="lazy" />
           </div>
         </div>
 
         <div class="block">
           <h3 class="subhead">Rapid hi-fi prototyping</h3>
           <div class="media">
-            <img class="shot" src="../assets/work/flux-rapid-1.png" alt="Rapid high-fidelity prototype explorations with lemon circles and blurred photography" loading="lazy" />
+            <img class="shot" src="../assets/work/flux-rapid-1.png" alt="Rapid high-fidelity prototype explorations with lemon circles and blurred photography" width="1500" height="1050" loading="lazy" />
           </div>
         </div>
 
         <div class="block">
           <h3 class="subhead">Shipped "Coming Soon" Page</h3>
           <div class="media" style="background:#F2F2F2;">
-            <img class="shot" src="../assets/work/flux-comingsoon-2.png" alt="Coming Soon page across desktop, tablet, and mobile breakpoints" loading="lazy" />
+            <img class="shot" src="../assets/work/flux-comingsoon-2.png" alt="Coming Soon page across desktop, tablet, and mobile breakpoints" width="1600" height="1256" loading="lazy" />
           </div>
         </div>
 
@@ -404,34 +406,6 @@
 </div>
 
   <script>
-    var links = Array.prototype.slice.call(document.querySelectorAll('.cs-nav a[data-spy]'));
-    var map = {};
-    links.forEach(function (l) { map[l.getAttribute('href').slice(1)] = l; });
-    var sections = Array.prototype.slice.call(document.querySelectorAll('.cs-sec'));
-    var current = null;
-
-    function setActive(id) {
-      if (id === current) return;
-      current = id;
-      links.forEach(function (l) { l.classList.remove('active'); });
-      if (map[id]) map[id].classList.add('active');
-    }
-
-    function onScroll() {
-      var probe = window.scrollY + window.innerHeight * 0.3;
-      var id = sections[0].id;
-      for (var i = 0; i < sections.length; i++) {
-        if (sections[i].offsetTop <= probe) id = sections[i].id; else break;
-      }
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
-        id = sections[sections.length - 1].id;
-      }
-      setActive(id);
-    }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    onScroll();
-
     // Autoplay videos only while in view; pause when out of view. No controls, muted, looping.
     (function () {
       var vids = Array.prototype.slice.call(document.querySelectorAll('video'));
@@ -454,7 +428,7 @@
   </script>
 
 <script src="../js/cursor.js"></script>
-<script src="../js/project-back.js?v=2"></script>
+<script src="../js/study-navigation.js"></script>
 
 </body>
 </html>

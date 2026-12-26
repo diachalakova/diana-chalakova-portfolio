@@ -67,7 +67,7 @@
   .cs-sec:last-of-type { padding-bottom: 80px; }
   /* equal spacing between sections: neutralize leading/trailing child margins */
   .cs-sec > *:first-child { margin-top: 0; }
-  .cs-sec > *:last-child, .cs-sec > *:last-child *:last-child { margin-bottom: 0; }
+  .cs-sec > *:last-child { margin-bottom: 0; }
 
   .sec-tag {
     display: flex; align-items: center; gap: 20px;
@@ -229,16 +229,25 @@
 <link rel="stylesheet" href="../styles/footer.css?v=project-footer-layer" />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&amp;display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../styles/page-background.css?v=1" />
+<link rel="stylesheet" href="../styles/study-layout.css">
 </head>
 <body data-screen-label="Case study / ZariZar" >
-<div id="cursor"></div><div class="cs-layout">
-<aside class="cs-side"><a class="back" href="../index.html" aria-label="Back to work"><svg class="back-arrow" width="38" height="28" viewBox="0 0 33 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M30 12H4m7-7-7 7 7 7"/></svg></a><nav class="cs-nav" aria-label="Sections"><a href="#overview" data-spy>Overview</a><a href="#identity" data-spy>Visual Identity</a><a href="#web" data-spy>Web Design</a></nav></aside>
+<div id="cursor"></div><header class="study-header">
+    <nav aria-label="Main navigation">
+      <a href="../index.html" aria-label="Diana C home">Diana C</a>
+      <a href="../About.html">About</a>
+    </nav>
+  </header>
+  <div class="cs-layout">
+<aside class="cs-side">
+      <nav class="cs-nav" aria-label="Sections"><a href="#overview" data-spy>Overview</a><a href="#identity" data-spy>Visual Identity</a><a href="#web" data-spy>Web Design</a></nav>
+    </aside>
 <main class="cs-main">
 <section id="overview" class="cs-sec">
 <h1 class="cs-hero-title">ZariZar</h1>
 <div class="ov-grid"><div class="ov-lead-wrap"><p class="ov-lead">ZariZar, a luxury Indian shawl company, partnered with Parsons School of Design to evolve its market strategy, brand identity, and web design. I developed the brand identity alongside two teammates and took ownership of the web design.</p></div></div>
 
-<div class="media"><img class="shot" src="../assets/work/zarizar/product-tag.jpg" alt="ZariZar brand identity on a shawl tag" loading="eager"></div>
+<div class="media"><img width="1600" height="1112" class="shot" src="../assets/work/zarizar/product-tag.jpg" alt="ZariZar brand identity on a shawl tag" loading="eager"></div>
 <dl class="project-details" aria-label="Project details">
   <div><dt>Timeline</dt><dd>Oct – Nov 2025 (4 weeks)</dd></div>
   <div><dt>Role</dt><dd>Brand Identity &amp; Web Design</dd></div>
@@ -249,15 +258,15 @@
 <section id="identity" class="cs-sec">
 <div class="sec-tag">Visual Identity</div>
 <h2 class="cs-h">A visual ode to the unbroken lineage of Deccan craftsmanship.</h2>
-<figure class="media"><img class="shot" src="../assets/work/zarizar/visual-system.jpg" alt="ZariZar brand guide with light and dark logos, Cantana One and Instrument Sans, and four warm neutral colors" loading="lazy" /></figure>
-<figure class="media"><img class="shot" src="../assets/work/zarizar/bags.jpg" alt="Three ZariZar shopping bags with cream and dark brown looping graphics" loading="lazy" /></figure>
-<figure class="media"><img class="shot" src="../assets/work/zarizar/product-tag.jpg" alt="Plum ZariZar product tag with a cream looping monogram on fabric" loading="lazy" /></figure>
-<div class="brand-pair"><figure class="media"><img class="shot" src="../assets/work/zarizar/bag-light.jpg" alt="Cream bag artwork with an enlarged brown looping mark" loading="lazy" /></figure><figure class="media"><img class="shot" src="../assets/work/zarizar/bag-dark.jpg" alt="Dark brown bag artwork with an enlarged cream looping mark" loading="lazy" /></figure></div>
+<figure class="media"><img class="shot" src="../assets/work/zarizar/visual-system.jpg" alt="ZariZar brand guide with light and dark logos, Cantana One and Instrument Sans, and four warm neutral colors" width="1600" height="1406" loading="lazy" /></figure>
+<figure class="media"><img class="shot" src="../assets/work/zarizar/bags.jpg" alt="Three ZariZar shopping bags with cream and dark brown looping graphics" width="1600" height="1143" loading="lazy" /></figure>
+<figure class="media"><img class="shot" src="../assets/work/zarizar/product-tag.jpg" alt="Plum ZariZar product tag with a cream looping monogram on fabric" width="1600" height="1112" loading="lazy" /></figure>
+<div class="brand-pair"><figure class="media"><img class="shot" src="../assets/work/zarizar/bag-light.jpg" alt="Cream bag artwork with an enlarged brown looping mark" width="1600" height="2054" loading="lazy" /></figure><figure class="media"><img class="shot" src="../assets/work/zarizar/bag-dark.jpg" alt="Dark brown bag artwork with an enlarged cream looping mark" width="1600" height="2054" loading="lazy" /></figure></div>
 </section>
 <section id="web" class="cs-sec"><div class="sec-tag">Web Design</div><div class="sec-grid"><h2 class="cs-h">Bringing the craft and its makers into the shopping experience.</h2><div class="cs-copy"><p>I took ownership of the web design, translating our shared brand identity into landing and product pages. The direction makes space for the shawls, the company's legacy, and the women whose craftsmanship gives each piece its meaning.</p></div></div>
 <div class="block"><h3 class="subhead">Landing page</h3><p>Collection imagery sits alongside the story of the craft, connecting product discovery with the people and traditions behind it.</p>
-<figure class="media media--square"><div class="screen-view" tabindex="0" role="region" aria-label="ZariZar landing page design with shawl collections, craftsmanship imagery, and artisan storytelling; scroll to explore"><img class="shot" src="../assets/work/zarizar/landing.jpg" alt="ZariZar landing page design with shawl collections, craftsmanship imagery, and artisan storytelling" loading="lazy" /></div><figcaption class="cap">Scroll to explore landing page.</figcaption></figure>
-</div><div class="block"><h3 class="subhead">Product page walkthrough</h3><figure class="media media--video"><video controls autoplay muted loop playsinline preload="metadata" style="display:block;width:100%;height:auto;"><source src="../assets/work/zarizar/walkthrough.mp4" type="video/mp4"></video></figure></div>
+<figure class="media media--square"><div class="screen-view" tabindex="0" role="region" aria-label="ZariZar landing page design with shawl collections, craftsmanship imagery, and artisan storytelling; scroll to explore"><img class="shot" src="../assets/work/zarizar/landing.jpg" alt="ZariZar landing page design with shawl collections, craftsmanship imagery, and artisan storytelling" width="1800" height="4942" loading="lazy" /></div><figcaption class="cap">Scroll to explore landing page.</figcaption></figure>
+</div><div class="block"><h3 class="subhead">Product page walkthrough</h3><figure class="media media--video"><video width="1280" height="852" controls autoplay muted loop playsinline preload="metadata" style="display:block;width:100%;height:auto;"><source src="../assets/work/zarizar/walkthrough.mp4" type="video/mp4"></video></figure></div>
 </section></main>
 <footer class="portfolio-footer portfolio-footer--project" aria-label="Contact">
   <span class="portfolio-footer__copyright">© Diana Chalakova 2026</span>
@@ -268,39 +277,8 @@
 </footer>
 </div>
 
-  <script>
-    var links = Array.prototype.slice.call(document.querySelectorAll('.cs-nav a[data-spy]'));
-    var map = {};
-    links.forEach(function (l) { map[l.getAttribute('href').slice(1)] = l; });
-    var sections = Array.prototype.slice.call(document.querySelectorAll('.cs-sec'));
-    var current = null;
-
-    function setActive(id) {
-      if (id === current) return;
-      current = id;
-      links.forEach(function (l) { l.classList.remove('active'); });
-      if (map[id]) map[id].classList.add('active');
-    }
-
-    function onScroll() {
-      var probe = window.scrollY + window.innerHeight * 0.3;
-      var id = sections[0].id;
-      for (var i = 0; i < sections.length; i++) {
-        if (sections[i].offsetTop <= probe) id = sections[i].id; else break;
-      }
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
-        id = sections[sections.length - 1].id;
-      }
-      setActive(id);
-    }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    onScroll();
-
-  </script>
-
 <script src="../js/cursor.js"></script>
-<script src="../js/project-back.js?v=2"></script>
+<script src="../js/study-navigation.js"></script>
 
 </body>
 </html>

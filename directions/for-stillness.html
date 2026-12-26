@@ -67,7 +67,7 @@
   .cs-sec:last-of-type { padding-bottom: 80px; }
   /* equal spacing between sections: neutralize leading/trailing child margins */
   .cs-sec > *:first-child { margin-top: 0; }
-  .cs-sec > *:last-child, .cs-sec > *:last-child *:last-child { margin-bottom: 0; }
+  .cs-sec > *:last-child { margin-bottom: 0; }
 
   .sec-tag {
     display: flex; align-items: center; gap: 20px;
@@ -173,7 +173,7 @@
   .vid-note { font-size: 15px; line-height: 1.62; color: #2c2722; margin: 22px 0 18px; }
   .vid-note .em { color: var(--ink); font-weight: 600; }
   .video-link { display: block; position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--hair-soft); background: #1b1714; text-decoration: none; }
-  .video-link img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; opacity: 0.86; transition: opacity .3s ease, transform .5s ease; }
+  .video-link img { display: block; height:auto; width: 100%; aspect-ratio: 16/9; object-fit: cover; opacity: 0.86; transition: opacity .3s ease, transform .5s ease; }
   .video-link:hover img { opacity: 0.72; transform: scale(1.015); }
   .video-link .play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
   .video-link .play i { width: 78px; height: 78px; border-radius: 50%; background: rgba(255,255,255,0.94); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 30px rgba(0,0,0,0.35); transition: transform .25s ease; }
@@ -231,13 +231,18 @@
 <link rel="stylesheet" href="../styles/footer.css?v=project-footer-layer" />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&amp;display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../styles/page-background.css?v=1" />
+<link rel="stylesheet" href="../styles/study-layout.css">
 </head>
 <body data-screen-label="Case study / For Stillness" >
 <div id="cursor"></div>
+  <header class="study-header">
+    <nav aria-label="Main navigation">
+      <a href="../index.html" aria-label="Diana C home">Diana C</a>
+      <a href="../About.html">About</a>
+    </nav>
+  </header>
   <div class="cs-layout">
-    <!-- LEFT RAIL -->
     <aside class="cs-side">
-      <a class="back" href="../index.html" aria-label="Back to all work"><svg class="back-arrow" width="38" height="28" viewBox="0 0 33 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M30 12H4m7-7-7 7 7 7"/></svg></a>
       <nav class="cs-nav" aria-label="Sections">
         <a href="#overview"   data-spy>Overview</a>
         <a href="#problem"    data-spy>Problem</a>
@@ -247,9 +252,6 @@
         <a href="#final"      data-spy>Final Product</a>
         <a href="#reflection" data-spy>Reflection</a>
       </nav>
-      <span class="spark" aria-hidden="true">
-        <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M13 2 C13 8 13 8 13 13 M13 13 C13 18 13 18 13 24 M2 13 C8 13 8 13 13 13 M13 13 C18 13 18 13 24 13"/></svg>
-      </span>
     </aside>
 
     <!-- MAIN -->
@@ -264,7 +266,7 @@
           </div>
         </div>
         <div class="media hero-media">
-          <img class="shot" src="../assets/work/stillness-cover.jpg" alt="The finished For Stillness book held open to a spread with a layered orange funnel pop-up" fetchpriority="high" decoding="async" />
+          <img width="1400" height="992" class="shot" src="../assets/work/stillness-cover.jpg" alt="The finished For Stillness book held open to a spread with a layered orange funnel pop-up" fetchpriority="high" decoding="async" />
           <div class="cap">Perfect-bound by hand, designed to be held, opened, and slowed down with.</div>
         </div>
       <dl class="project-details" aria-label="Project details">
@@ -279,7 +281,7 @@
       <section id="problem" class="cs-sec">
         <div class="sec-tag">Problem</div>
         <h2 class="hmw hmw--wide">Conversations about digital distraction rarely offer a tangible experience of <span class="hl">slower, intentional interaction</span>.</h2>
-        <div class="cs-copy" style="max-width:none;"><p>I wanted to explore how design could prompt people to consider whether their technology habits brought them fulfillment. A physical book offered a way to approach that question through the pace and feel of an interaction, alongside its written content. The challenge was to make the experience engaging enough to invite exploration while leaving room for readers to form their own response.</p></div>
+        <div class="cs-copy"><p>I wanted to explore how design could prompt people to consider whether their technology habits brought them fulfillment. A physical book offered a way to approach that question through the pace and feel of an interaction, alongside its written content. The challenge was to make the experience engaging enough to invite exploration while leaving room for readers to form their own response.</p></div>
       </section>
 
       <!-- SOLUTION -->
@@ -287,11 +289,11 @@
         <div class="sec-tag">Solution</div>
         <div class="sec-grid">
           <div><h2 class="cs-h">A pop-up book as a deliberate, analog call-back to slower interaction.</h2></div>
-          <div class="cs-copy" style="max-width:none;"><p>For Stillness combines writing, visualizations, and paper mechanisms across four chapters: dopamine, a fictional story, attention, and intentional interaction. Each offers a different entry point into the reader’s relationship with technology. The illustrations and pop-ups reflect concepts from their respective pages and chapters, giving readers a visual and physical way to explore the subject.</p></div>
+          <div class="cs-copy"><p>For Stillness combines writing, visualizations, and paper mechanisms across four chapters: dopamine, a fictional story, attention, and intentional interaction. Each offers a different entry point into the reader’s relationship with technology. The illustrations and pop-ups reflect concepts from their respective pages and chapters, giving readers a visual and physical way to explore the subject.</p></div>
         </div>
 
         <div class="media media--white">
-          <img class="shot" src="../assets/work/stillness-spreads.jpg" alt="A grid of nine spreads from the finished book — chapter openers, pop-up mechanisms, a paper tree, an orange funnel, and a hand-drawn time visualization" loading="lazy" />
+          <img class="shot" src="../assets/work/stillness-spreads.jpg" alt="A grid of nine spreads from the finished book — chapter openers, pop-up mechanisms, a paper tree, an orange funnel, and a hand-drawn time visualization" width="2200" height="1469" loading="lazy" />
           <div class="cap">Chapter openers, paper pop-ups, and the data visualizations readers reacted to most.</div>
         </div>
       </section>
@@ -299,28 +301,28 @@
       <!-- ITERATIONS & TESTING -->
       <section id="testing" class="cs-sec">
         <div class="sec-tag">Iterations &amp; User Testing</div>
-        <h2 class="cs-h" style="margin-bottom:18px;">Separate questions about content, engagement, and construction.</h2>
+        <h2 class="cs-h">Separate questions about content, engagement, and construction.</h2>
         <div class="cs-copy"><p>My research involved 15 participants. Their responses to the pop-ups guided my assessment of whether each mechanism was appropriate for its topic and communicated the intended message.</p></div>
 
         <div class="block">
           <p class="pcount">Prototype 01</p>
           <h3 class="subhead">Find out what prompts a response.</h3>
           <div class="cs-copy block-copy block-copy--full"><p>I began with a small hand-drawn booklet containing direct questions and references to social-media culture. Readers responded particularly strongly to a data visualization, which prompted surprise and conversation. They also valued holding a physical book, giving me a reason to continue exploring the format.</p></div>
-          <div class="media media--white"><img class="shot" src="../assets/work/stillness-proto1.jpg" alt="Prototype 1 — a small hand-drawn, hand-written booklet with direct questions and a remaining-life-time visualization" loading="lazy" /></div>
+          <div class="media media--white"><img class="shot" src="../assets/work/stillness-proto1.jpg" alt="Prototype 1 — a small hand-drawn, hand-written booklet with direct questions and a remaining-life-time visualization" width="2076" height="1334" loading="lazy" /></div>
         </div>
 
         <div class="block">
           <p class="pcount">Prototype 02</p>
           <h3 class="subhead">Test the experience of a bound book.</h3>
           <div class="cs-copy block-copy block-copy--full"><p>I built a hand-bound prototype with printed layouts and pop-ups to explore page flow and physical engagement. Because the text was still placeholder copy, I explained the intended subject matter during testing; this let me explore reactions to the format, but not whether the writing communicated effectively on its own.</p></div>
-          <div class="media media--white"><img class="shot" src="../assets/work/stillness-proto2.jpg" alt="Prototype 2 — the first hand-bound book with InDesign prints glued in, including a Midjourney illustration and gold reflective spread" loading="lazy" /></div>
+          <div class="media media--white"><img class="shot" src="../assets/work/stillness-proto2.jpg" alt="Prototype 2 — the first hand-bound book with InDesign prints glued in, including a Midjourney illustration and gold reflective spread" width="2200" height="1131" loading="lazy" /></div>
         </div>
 
         <div class="block">
           <p class="pcount">Prototype 03</p>
           <h3 class="subhead">Design around the mechanics.</h3>
           <div class="cs-copy block-copy block-copy--full"><p>The third prototype focused on construction rather than reader testing. In the mechanisms I was developing, a pop-up required adjacent pages to be reserved and glued together, which affected the space available for text. I worked through the placement of each mechanism and adjusted the surrounding layouts so the physical structure and content could function together.</p></div>
-          <div class="media media--white"><img class="shot" src="../assets/work/stillness-proto3.jpg" alt="Prototype 3 — annotated page layouts working out where each pop-up sits and how text moves to accommodate it" loading="lazy" /></div>
+          <div class="media media--white"><img class="shot" src="../assets/work/stillness-proto3.jpg" alt="Prototype 3 — annotated page layouts working out where each pop-up sits and how text moves to accommodate it" width="2050" height="1340" loading="lazy" /></div>
         </div>
       </section>
 
@@ -329,10 +331,10 @@
         <div class="sec-tag">Crafting</div>
         <div class="sec-grid">
           <div><h2 class="cs-h">Treat construction as part of the interaction.</h2></div>
-          <div class="cs-copy" style="max-width:none;"><p>I built and bound the final book by hand, working with book cloth, board, paper, adhesives, and binding tools. The construction introduced constraints that a screen layout would not: mechanisms needed space behind the page, and decisions about one spread affected the next. Working through those dependencies made paper engineering part of the design process.</p></div>
+          <div class="cs-copy"><p>I built and bound the final book by hand, working with book cloth, board, paper, adhesives, and binding tools. The construction introduced constraints that a screen layout would not: mechanisms needed space behind the page, and decisions about one spread affected the next. Working through those dependencies made paper engineering part of the design process.</p></div>
         </div>
         <div class="media media--white" style="border:none;">
-          <img class="shot" src="../assets/work/stillness-crafting.jpg" alt="Four photos of the binding process — taped pop-up mechanisms, the sewn signatures, and the book clamped in a wooden press" loading="lazy" />
+          <img class="shot" src="../assets/work/stillness-crafting.jpg" alt="Four photos of the binding process — taped pop-up mechanisms, the sewn signatures, and the book clamped in a wooden press" width="1306" height="806" loading="lazy" />
         </div>
       </section>
 
@@ -344,7 +346,7 @@
           <div class="cs-copy"><p>The finished book moves from scientific concepts to a fictional story, then to the systems shaping attention and a closing invitation to make deliberate choices about technology. It brings the writing, layouts, and paper mechanisms together in a complete physical object. A recorded walkthrough shows how the spreads unfold and the mechanisms work.</p></div>
         </div>
         <a class="video-link" href="https://drive.google.com/file/d/1mUuMUIkw1Q9P8RbOCwfqJGe1F-m4feBI/view?usp=sharing" target="_blank" rel="noopener">
-          <img src="../assets/work/stillness-cover.jpg" alt="Preview of the For Stillness book — the full walkthrough film is hosted on Google Drive" loading="lazy" />
+          <img src="../assets/work/stillness-cover.jpg" alt="Preview of the For Stillness book — the full walkthrough film is hosted on Google Drive" width="1400" height="992" loading="lazy" />
           <span class="play"><i></i></span>
           <span class="vp-bar"><span>Full walkthrough film</span><span>Watch on Google Drive <span class="ar">↗</span></span></span>
         </a>
@@ -376,8 +378,8 @@
       <!-- REFLECTION -->
       <section id="reflection" class="cs-sec">
         <div class="sec-tag">Reflection</div>
-        <h2 class="cs-h refl-h" style="width:100%; max-width:none;">Designing an interaction also means designing its pace and feel.</h2>
-        <div class="cs-copy" style="max-width:none;"><p>For Stillness began as a way to develop my visual design skills and became one of the most demanding projects I’ve made. Reader feedback gave me reasons to pursue the physical format, while paper engineering forced me to consider how content, sequence, and construction depended on one another. The finished book is an outcome I’m proud of; understanding whether it influences readers beyond the experience would require further research. I developed it with guidance from Dr. Harpreet Sareen and Andrew Zornoza.</p></div>
+        <h2 class="cs-h refl-h">Designing an interaction also means designing its pace and feel.</h2>
+        <div class="cs-copy"><p>For Stillness began as a way to develop my visual design skills and became one of the most demanding projects I’ve made. Reader feedback gave me reasons to pursue the physical format, while paper engineering forced me to consider how content, sequence, and construction depended on one another. The finished book is an outcome I’m proud of; understanding whether it influences readers beyond the experience would require further research. I developed it with guidance from Dr. Harpreet Sareen and Andrew Zornoza.</p></div>
       </section>
     </main>
 <footer class="portfolio-footer portfolio-footer--project" aria-label="Contact">
@@ -389,38 +391,8 @@
 </footer>
 </div>
 
-  <script>
-    var links = Array.prototype.slice.call(document.querySelectorAll('.cs-nav a[data-spy]'));
-    var map = {};
-    links.forEach(function (l) { map[l.getAttribute('href').slice(1)] = l; });
-    var sections = Array.prototype.slice.call(document.querySelectorAll('.cs-sec'));
-    var current = null;
-
-    function setActive(id) {
-      if (id === current) return;
-      current = id;
-      links.forEach(function (l) { l.classList.remove('active'); });
-      if (map[id]) map[id].classList.add('active');
-    }
-
-    function onScroll() {
-      var probe = window.scrollY + window.innerHeight * 0.3;
-      var id = sections[0].id;
-      for (var i = 0; i < sections.length; i++) {
-        if (sections[i].offsetTop <= probe) id = sections[i].id; else break;
-      }
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
-        id = sections[sections.length - 1].id;
-      }
-      setActive(id);
-    }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    onScroll();
-  </script>
-
 <script src="../js/cursor.js"></script>
-<script src="../js/project-back.js?v=2"></script>
+<script src="../js/study-navigation.js"></script>
 
 </body>
 </html>
