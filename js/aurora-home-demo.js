@@ -12,7 +12,7 @@
   $('playhead').setAttribute('x1',x);$('playhead').setAttribute('x2',x);
   const light=level(t,'light'),sound=level(t,'sound');
   const lamp=root.querySelector('.au-lamp');lamp.style.setProperty('--lamp-glow',String(light/100));
-  root.querySelectorAll('.au-wave i').forEach((el,i)=>el.style.height=(4+[.35,.7,1,.7,.35][i]*sound*.7)+'px');
+  root.querySelectorAll('.au-wave i').forEach((el,i)=>el.style.height=(4+[.35,.7,1,.7,.35][i]*sound*.7)*1.25+'%');
   $('time').textContent=time(start()+t)+' PM';$('scrub').value=t;
   $('scrub').setAttribute('aria-valuetext',`${time(start()+t)} PM, light ${Math.round(light)} percent, sound ${Math.round(sound)} percent`);
  }

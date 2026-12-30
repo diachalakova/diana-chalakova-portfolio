@@ -88,7 +88,7 @@ figcaption { font-size:14px; line-height:1.5; color:#646464; margin-top:12px; }
 .phone-system-bar { background-image:url('../assets/work/aurora/aurora-home-final.png'); background-size:100% auto; background-repeat:no-repeat; }
 .phone-system-bar { background-position:center top; }
 
-.phone-scroll { min-height:0; overflow-y:auto; overflow-x:hidden; scrollbar-width:none; scroll-padding-bottom:110px; }
+.phone-scroll { container-type:inline-size; min-width:0; min-height:0; overflow-y:auto; overflow-x:hidden; scrollbar-width:none; scroll-padding-bottom:110px; }
 .phone-scroll::after { content:""; display:block; padding-top:27.35%; }
 .phone-scroll::-webkit-scrollbar { display:none; }
 .phone-content-crop { aspect-ratio:1572 / 5346; overflow:hidden; }
@@ -103,35 +103,45 @@ figcaption { font-size:14px; line-height:1.5; color:#646464; margin-top:12px; }
 }
 /* The supplied Home navigation export includes its own transparent fade. */
 .phone-navigation-bar,.reflection-nav { position:absolute; bottom:0; left:0; display:block; width:100%; height:auto; aspect-ratio:1576 / 952; z-index:2; pointer-events:none; }
-.phone-content-crop { aspect-ratio:1572 / 2260; }
-.au-live { padding:24px 20px 32px; background:#272238; color:#faf5ff; font-family:inherit; }
-.au-live h4 { font-size:22px; margin:0 0 20px; font-weight:600; }
-.au-tabs { display:flex; background:#342c47; border-radius:30px; margin-bottom:20px; }
+.phone-content-crop { position:relative; aspect-ratio:1572 / 2260; }
+/* Scale live controls in the same 393-unit coordinate system as the phone artwork. */
+.phone-content-crop, .au-live { --au-unit:calc(100cqw / 393); -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+/* Replace the two baked-in labels without altering the original Home artwork. */
+.au-home-heading {
+  position:absolute; left:calc(23 * var(--au-unit)); width:calc(160 * var(--au-unit));
+  background:#272238; color:#faf5ff; white-space:nowrap;
+  font:600 calc(17 * var(--au-unit))/1.4 "Montserrat Alternates",sans-serif;
+}
+.au-bedtime { top:calc(122 * var(--au-unit)); }
+.au-plan { top:calc(228 * var(--au-unit)); }
+.au-live { padding:calc(24 * var(--au-unit)) calc(20 * var(--au-unit)) calc(32 * var(--au-unit)); background:#272238; color:#faf5ff; font-family:inherit; }
+.au-live h4 { font-size:calc(17 * var(--au-unit)); margin:0 0 calc(20 * var(--au-unit)); font-weight:600; }
+.au-tabs { display:flex; background:#342c47; border-radius:calc(30 * var(--au-unit)); margin-bottom:calc(20 * var(--au-unit)); }
 .au-live button { cursor:pointer; font:inherit; }
-.au-tabs button { flex:1; border:0; border-radius:30px; padding:14px 4px; color:#faf5ff; background:transparent; font-size:18px; }
+.au-tabs button { flex:1; border:0; border-radius:calc(30 * var(--au-unit)); padding:calc(14 * var(--au-unit)) calc(4 * var(--au-unit)); color:#faf5ff; background:transparent; font-size:calc(18 * var(--au-unit)); }
 .au-tabs button[aria-pressed=true] { background:#dfcaf6; color:#272238; }
-.au-panel { padding:18px 16px 28px; border-radius:24px; background:#342d46; }
-.au-windows { display:flex; gap:10px; }
-.au-window { flex:1; min-width:0; background:#272238; padding:12px; border-radius:16px; font-size:14px; line-height:1.5; }
-.au-window strong,.au-window span { display:block; }
-.au-window button { color:#cfc5dc; background:none; border:0; padding:10px 0 0; text-decoration:underline; }
-.au-window label { display:block; margin-top:8px; }
-.au-window input { width:58px; color:#faf5ff; background:#443950; border:0; border-radius:4px; padding:5px; }
-.au-preview { display:grid; grid-template-columns:1fr 1fr; text-align:center; margin:35px 0; align-items:end; gap:8px; }
-.au-preview output { display:block; font-size:14px; color:#d4cadf; margin-top:20px; }
-.au-lamp { width:65px; height:80px; border-radius:35px 35px 5px 5px; background:#ffd2a0; margin:auto; border-bottom:3px solid #eab55d; }
-.au-wave { height:80px; display:flex; gap:6px; justify-content:center; align-items:center; }
-.au-wave i { width:7px; border-radius:10px; background:#d0aff0; }
+.au-panel { padding:calc(18 * var(--au-unit)) calc(16 * var(--au-unit)) calc(28 * var(--au-unit)); border-radius:calc(24 * var(--au-unit)); background:#342d46; }
+.au-windows { display:flex; gap:calc(10 * var(--au-unit)); }
+.au-window { flex:1; min-width:0; background:#272238; padding:calc(12 * var(--au-unit)); border-radius:calc(16 * var(--au-unit)); font-size:calc(14 * var(--au-unit)); line-height:1.5; }
+.au-window strong,.au-window span { display:block; white-space:nowrap; }
+.au-window button { white-space:nowrap; color:#cfc5dc; background:none; border:0; padding:calc(10 * var(--au-unit)) 0 0; text-decoration:underline; }
+.au-window label { display:block; margin-top:calc(8 * var(--au-unit)); }
+.au-window input { font-size:inherit; width:calc(58 * var(--au-unit)); color:#faf5ff; background:#443950; border:0; border-radius:calc(4 * var(--au-unit)); padding:calc(5 * var(--au-unit)); }
+.au-preview { display:grid; grid-template-columns:1fr 1fr; text-align:center; margin:calc(35 * var(--au-unit)) 0; align-items:end; gap:calc(8 * var(--au-unit)); }
+.au-preview output { display:block; font-size:calc(14 * var(--au-unit)); color:#d4cadf; margin-top:calc(20 * var(--au-unit)); }
+.au-lamp { width:calc(65 * var(--au-unit)); height:calc(80 * var(--au-unit)); border-radius:calc(35 * var(--au-unit)) calc(35 * var(--au-unit)) calc(5 * var(--au-unit)) calc(5 * var(--au-unit)); background:#ffd2a0; margin:auto; border-bottom:calc(3 * var(--au-unit)) solid #eab55d; }
+.au-wave { height:calc(80 * var(--au-unit)); display:flex; gap:calc(6 * var(--au-unit)); justify-content:center; align-items:center; }
+.au-wave i { width:calc(7 * var(--au-unit)); border-radius:calc(10 * var(--au-unit)); background:#d0aff0; }
 #au-graph { width:100%; display:block; touch-action:none; cursor:ew-resize; }
 #au-graph path { fill:none; stroke-width:4; }
 #au-graph text { fill:#d4cadf; font-size:12px; }
-.au-control { display:block; font-size:15px; color:#eee5f6; margin-top:22px; }
-.au-control output { float:right; color:#dfc4fa; }
-.au-control input[type=range] { display:block; width:100%; min-height:38px; accent-color:#d0aff0; cursor:pointer; }
+.au-control { display:block; font-size:calc(15 * var(--au-unit)); color:#eee5f6; margin-top:calc(22 * var(--au-unit)); }
+.au-control output { float:right; font-size:calc(14 * var(--au-unit)); color:#dfc4fa; }
+.au-control input[type=range] { display:block; width:100%; min-width:0; margin-inline:0; min-height:calc(38 * var(--au-unit)); accent-color:#d0aff0; cursor:pointer; }
 #au-light { accent-color:#ffd2b5; }
-.au-live h5 { font-size:20px; font-weight:500; margin:30px 0 8px; }
-.cs-main .au-live p { font-size:14px; line-height:1.4; color:#cfc5dc; margin:0; }
-.au-levels { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.au-live h5 { font-size:calc(20 * var(--au-unit)); font-weight:500; margin:calc(30 * var(--au-unit)) 0 calc(8 * var(--au-unit)); }
+.cs-main .au-live p { font-size:calc(14 * var(--au-unit)); line-height:1.4; color:#cfc5dc; margin:0; }
+.au-levels { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:calc(14 * var(--au-unit)); }
 .reflection-frames { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; border-radius:36px; }
 .reflection-screen { flex:0 0 100%; min-width:0; aspect-ratio:393 / 852; overflow-y:auto; scroll-snap-align:start; scrollbar-width:none; }
 .reflection-screen img { display:block; width:100%; height:auto; }
@@ -154,9 +164,9 @@ figcaption { font-size:14px; line-height:1.5; color:#646464; margin-top:12px; }
 .solution-copy .reflection-picker { margin:24px 0 16px; max-width:360px; }
 .solution-copy .reflection-note { margin-top:0; }
 /* Reuse the supplied lamp artwork; intensity changes only its surrounding glow. */
-.au-lamp { position:relative; isolation:isolate; width:65px; height:auto; aspect-ratio:230 / 219; border:0; border-radius:0; background:none; opacity:1; box-shadow:none; }
+.au-lamp { position:relative; isolation:isolate; width:calc(65 * var(--au-unit)); height:auto; aspect-ratio:230 / 219; border:0; border-radius:0; background:none; opacity:1; box-shadow:none; }
 .au-lamp svg { position:relative; z-index:1; display:block; width:100%; height:auto; }
-.au-lamp::before { content:""; position:absolute; z-index:0; inset:-20px; border-radius:50%; background:radial-gradient(ellipse,#ffd2a0 0%,#ffd2a070 35%,transparent 72%); filter:blur(9px); opacity:var(--lamp-glow,0); pointer-events:none; }
+.au-lamp::before { content:""; position:absolute; z-index:0; inset:calc(-20 * var(--au-unit)); border-radius:50%; background:radial-gradient(ellipse,#ffd2a0 0%,#ffd2a070 35%,transparent 72%); filter:blur(calc(9 * var(--au-unit))); opacity:var(--lamp-glow,0); pointer-events:none; }
 /* Typography mirrors the original Aurora screen, scoped to its live controls. */
 .au-live,.au-live button,.au-live input,.au-live output,.au-live label,.au-live h5,#au-graph text { font-family:"DM Sans",sans-serif !important; }
 .au-live .au-tabs button { font-family:"Montserrat",sans-serif !important; font-weight:500; }
@@ -165,19 +175,19 @@ figcaption { font-size:14px; line-height:1.5; color:#646464; margin-top:12px; }
 
 .au-live h4,.au-live #au-controls-title { color:#fff; }
 
-.au-live .au-tabs { height:38px; }
-.au-live .au-tabs button { box-sizing:border-box; height:38px; min-height:0; padding:0 4px; display:flex; align-items:center; justify-content:center; }
+.au-live .au-tabs { height:calc(38 * var(--au-unit)); }
+.au-live .au-tabs button { box-sizing:border-box; height:calc(38 * var(--au-unit)); min-height:0; padding:0 calc(4 * var(--au-unit)); display:flex; align-items:center; justify-content:center; }
 
-.au-live .au-tabs button { font-size:14px; }
+.au-live .au-tabs button { font-size:calc(14 * var(--au-unit)); }
 
 /* Sleep uses the same live preview, with separate full-width fade controls. */
-.au-live[data-phase="sleep"] .au-levels { grid-template-columns:1fr; gap:4px; }
-.au-live[data-phase="sleep"] .au-window { display:grid; grid-template-columns:auto 1fr auto; gap:4px 8px; align-items:center; font-size:12px; }
-.au-live .au-window strong { font-family:"DM Sans",sans-serif; font-size:14px; font-weight:700; }
+.au-live[data-phase="sleep"] .au-levels { grid-template-columns:1fr; gap:calc(4 * var(--au-unit)); }
+.au-live[data-phase="sleep"] .au-window { display:grid; grid-template-columns:auto 1fr auto; gap:calc(4 * var(--au-unit)) calc(8 * var(--au-unit)); align-items:center; font-size:calc(12 * var(--au-unit)); }
+.au-live .au-window strong { font-family:"DM Sans",sans-serif; font-size:calc(14 * var(--au-unit)); font-weight:700; }
 .au-live[data-phase="sleep"] .au-window button { padding:0; }
 .au-live[data-phase="sleep"] .au-window label { grid-column:1 / -1; }
-.au-live[data-phase="sleep"] .au-levels .au-control { margin-top:20px; }
-.au-live[data-phase="sleep"] .au-levels .au-control::before { content:""; display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:7px; background:#ffd2b5; }
+.au-live[data-phase="sleep"] .au-levels .au-control { margin-top:calc(20 * var(--au-unit)); }
+.au-live[data-phase="sleep"] .au-levels .au-control::before { content:""; display:inline-block; width:calc(8 * var(--au-unit)); height:calc(8 * var(--au-unit)); border-radius:50%; margin-right:calc(7 * var(--au-unit)); background:#ffd2b5; }
 .au-live[data-phase="sleep"] .au-levels .au-control + .au-control::before { background:#d0aff0; }
 
 /* App controls and the physical companion share one solution section. */
@@ -187,7 +197,7 @@ figcaption { font-size:14px; line-height:1.5; color:#646464; margin-top:12px; }
 .ecosystem-product-images { display:grid; grid-template-columns:minmax(0,576fr) minmax(0,393fr); gap:32px 24px; align-items:start; margin-top:0; width:100%; max-width:640px; justify-self:center; }
 .ecosystem-product-images .media { margin:0; min-width:0; }
 .ecosystem-product-images .media > img.shot { width:100%; height:clamp(140px,24vw,300px); object-fit:contain; }
-.au-live .au-preview-control,.au-live #au-controls-title { font-family:"DM Sans",sans-serif !important; font-size:16px; font-weight:500; line-height:1.3; color:#fff; }
+.au-live .au-preview-control,.au-live #au-controls-title { font-family:"DM Sans",sans-serif !important; font-size:calc(15 * var(--au-unit)); font-weight:500; line-height:1.3; color:#fff; }
 @media(max-width:600px) {
  .ecosystem-product-images { gap:12px; }
  .ecosystem-product-images figcaption { font-size:12px; }
