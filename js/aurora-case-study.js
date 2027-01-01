@@ -107,3 +107,31 @@
     if (steps[event.key] && route(steps[event.key])) event.preventDefault();
   });
 })();
+
+// Preview only. The saved selections live for the lifetime of this page.
+(() => {
+  const picker = document.querySelector('.app-picker');
+  const list = document.querySelector('.blocked-list');
+  const add = list.querySelector('.add-apps');
+  const choices = [...picker.querySelectorAll('input')];
+  function render() {
+    list.replaceChildren(add);
+    for (const choice of choices.filter(input => input.checked)) {
+      const item = document.createElement('span');
+      const label = choice.closest('label');
+      item.append(label.querySelector('svg').cloneNode(true), label.textContent.trim());
+      list.insertBefore(item, add);
+    }
+  }
+  add.addEventListener('click', () => {
+    picker.returnValue = '';
+    picker.showModal();
+  });
+  picker.addEventListener('close', () => {
+    if (picker.returnValue === 'apply') {
+      for (const input of choices) input.defaultChecked = input.checked;
+      render();
+    } else picker.querySelector('form').reset();
+  });
+  render();
+})();

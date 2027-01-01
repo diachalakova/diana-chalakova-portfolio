@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aurora | Diana C</title>
-  <meta name="description" content="Designing an intuitive app for a bedside sleep ecosystem. Decisions behind Aurora's home, onboarding, education, and early reflection experiences.">
+  <meta name="description" content="Interaction design and usability testing for a connected sleep concept that pairs a mobile app and bedside lamp.">
   <meta name="theme-color" content="#FAFAFA">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="stylesheet" href="../styles/base.css?v=hover-cursor2">
@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;family=Montserrat:wght@400;500;600&amp;family=Montserrat+Alternates:wght@500;600&amp;display=swap">
-  <link rel="stylesheet" href="../styles/aurora-case-study.css?v=phone-type-17">
+  <link rel="stylesheet" href="../styles/aurora-case-study.css?v=app-spacing-2">
   <link rel="stylesheet" href="../styles/footer.css?v=project-footer-layer">
   <link rel="stylesheet" href="../styles/page-background.css?v=1">
 </head>
@@ -31,14 +31,13 @@
         <a href="#solution" data-spy>Final solution</a>
         <a href="#visual-identity" data-spy>Visual identity</a>
         <a href="#ideation" data-spy>Ideation</a>
-        <a href="#outcomes" data-spy>Outcomes</a>
         <a href="#learnings" data-spy>Learnings</a>
       </nav>
     </aside>
     <main class="cs-main">
       <section id="overview" class="cs-sec">
         <h1 class="cs-hero-title">Aurora</h1>
-        <p>Aurora is a connected sleep ecosystem that pairs a mobile app with a bedside light and sound device. Through personalized sensory routines and intentional pauses before phone use, Aurora helps users wind down at night and wake up gradually while maintaining a sense of control over their habits.</p>
+        <p>Aurora pairs a mobile app with a bedside lamp to help users follow through on their sleep routines. In five weeks, our team prototyped how light and sound could guide users from winding down to waking up. I kept our team’s decisions impact-driven by challenging assumptions about user needs and weighing the feasibility of each design choice.</p>
         <figure class="media">
           <img class="shot" src="../assets/work/aurora/aurora-overview.png" alt="Aurora app overview showing Home, wind-down controls, reflection, and sleep education" width="8472" height="4600" fetchpriority="high" decoding="async">
         </figure>
@@ -54,14 +53,19 @@
 
       <section id="problem" class="cs-sec problem-split">
         <div class="problem-copy">
-          <p class="section-label">Problem</p>
-          <h2 class="cs-h">Users trying to improve their sleep habits need a better way to transition into and out of sleep because failing to do so may damage the relationship to self.</h2>
-          <p>We started with night owls and users who repeatedly snooze their alarms. From that group, we interviewed seven adults who already used a variety of sleep tools. As we grouped interview notes in Dovetail, we uncovered recurring patterns in how users wind down, what helps them wake up, and how they balance their need for rest with their desire for personal time.</p>
-          <dl class="story-points" aria-label="Early research insights">
-            <div><dt>At night</dt><dd>Screen time and busy minds make it hard to disconnect. Users rely on sensory cues and rituals to unwind.</dd></div>
-            <div><dt>In the morning</dt><dd>Snoozing makes waking up feel abrupt and rushed. Users have different needs to feel ready for the day.</dd></div>
-            <div><dt>Beyond bedtime</dt><dd>Daily habits and competing responsibilities shape sleep routines. Even when users intend to prioritize rest, the desire to reclaim personal time can outweigh that intention.</dd></div>
+          <p class="section-label">PROBLEM &amp; INSIGHTS</p>
+          <h2 class="cs-h">Why is it so difficult to follow through on our intentions to sleep?</h2>
+          <p>The challenge was designing for the gap between what users intended to do and what their habits led them to do.</p>
+          <p>We conducted semi-structured interviews with seven adults who already used sleep tools and struggled with staying up late or repeatedly snoozing their alarms. We synthesized our findings in Dovetail and identified three recurring patterns.</p>
+          <dl class="story-points" aria-label="Research insights">
+            <div><dt>At night</dt><dd>Users struggled to mentally disconnect and relied on familiar sensory cues, including dim lighting, white noise, and calming sounds, to unwind.</dd></div>
+            <div><dt>In the morning</dt><dd>Abrupt alarms and repeated snoozing contributed to rushed mornings. Users expressed different preferences for how they wanted to wake up.</dd></div>
+            <div><dt>Beyond bedtime</dt><dd>Competing responsibilities and the desire to reclaim personal time often outweighed users’ intentions to prioritize sleep.</dd></div>
           </dl>
+          <blockquote class="sleep-quote">
+            <p>“I think that there’s something about waking up to light rather than being blasted with like an alarm sound that helps you, like, wake up and get out of bed faster.”</p>
+            <footer>Participant 2, on waking up</footer>
+          </blockquote>
         </div>
         <figure class="media problem-image">
           <a href="../assets/work/aurora/aurora-problem-space.png" target="_blank" rel="noopener" aria-label="View the sleep research board at full size">
@@ -76,7 +80,8 @@
       <section id="solution" class="cs-sec">
         <p class="section-label">Final solution</p>
         <h2 class="cs-h">An integrated sleep ecosystem.</h2>
-        <p>Inspired in part by Hatch, we paired an app for planning a routine with a bedside device that carries it out through light and sound. Users told us that familiar sounds and dim lighting helped them settle down, so we made both the soundscape and the light adjustable.</p>
+        <p>Users were already adjusting their environments to prepare for sleep. We built on these familiar behaviors by using gradual changes in light and sound to guide transitions into and out of sleep.</p>
+        <p>Aurora pairs a mobile app for personalizing routines with a bedside device that carries them out, reducing the need to interact with a screen during those transitions.</p>
 
         <article id="solution-home" class="solution-part solution-split">
           <figure class="media solution-phone">
@@ -107,8 +112,8 @@
           </figure>
           <div class="solution-copy">
             <h3 class="subhead">Home</h3>
-          <p>I organized Home around the phases of a sleep routine, giving users control over when each phase begins and how light and sound change throughout it.</p>
-            <p>An interactive preview lets users explore these transitions before committing to them, with independent settings for winding down at night and waking up in the morning.</p>
+          <p>In testing, users read the list of phases as a fixed schedule. I designed Home around a familiar clock face so users could see when each phase begins and adjust their routine.</p>
+            <p>Users can choose different light and sound settings for evening and morning, then preview how they fade in and out across phases.</p>
             <p id="home-scroll-note" class="interaction-note">Interactive screen - scroll and try the phases, preview, and sliders.</p>
           </div>
         </article>
@@ -158,7 +163,7 @@
           </figure>
           <div class="solution-copy">
             <h3 class="subhead">Reflection</h3>
-            <p>When bedtime competes with personal time, a hard stop can take away a choice users value. Reflection offers a pause to ensure intentionality is the motivation rather than habit. The prompt asks users to name what’s drawing them back to their phone, then lets them choose to rest or continue for five minutes.</p>
+            <p>I wanted to prompt a deliberate choice without taking away users’ control over their personal time. Reflection asks what’s drawing them back to their phone, then offers two options — rest or continue for five minutes.</p>
             <div class="reflection-picker" aria-label="Choose reflection screen"><button type="button" data-reflection="0" aria-pressed="true">Reflection</button><button type="button" data-reflection="1" aria-pressed="false">Aurora’s Tips</button><button type="button" data-reflection="2" aria-pressed="false">Resting</button></div>
           </div>
         </article>
@@ -169,14 +174,14 @@
           </figure>
           <div class="solution-copy">
             <h3 class="subhead">Education</h3>
-          <p>During prototype testing reviews, users kept asking questions about the benefits of sleep and risks, so I created an education tab beyond information in the onboarding so users could return to those questions on their own time. I paired search with short articles and topic browsing, giving users a place to start even if they didn’t know what to ask.</p>
+          <p>During prototype reviews, users kept asking about the benefits of sleep and the risks of too little rest. I designed a place to revisit those questions after onboarding. Users can search for a specific answer or browse short articles by topic.</p>
           </div>
         </article>
 
         <article id="solution-device" class="solution-part solution-split">
             <div class="solution-copy">
               <h3 class="subhead">Physical product</h3>
-              <p>I helped shape the relationship between the app and lamp, balancing user control with automation. We settled on a time window and a proximity cue. Once wind-down time begins, bringing the phone near the lamp triggers the routine over Bluetooth. The lamp then follows the light and sound settings without another tap.</p>
+              <p>A schedule tells the lamp when users plan to wind down. Bringing the phone near the lamp signals when they’re ready. I helped define how those cues work together. During the scheduled window, proximity triggers the light and sound routine over Bluetooth without another tap.</p>
               <p>The charging dock keeps the phone out of sight while it charges. The base also has room for nightstand essentials like glasses.</p>
               <p>Sweta Jha created the physical product render and print.</p>
             </div>
@@ -187,28 +192,83 @@
             <figure class="media solution-phone ecosystem-control">
               <div class="ecosystem-control-image">
                 <svg class="ecosystem-compact-screen" viewBox="0 0 1572 3408" role="img" aria-labelledby="ecosystem-screen-title">
-                  <title id="ecosystem-screen-title">Aurora Personalize screen with a lamp above light colour, brightness, soundscape and volume controls</title>
+                  <title id="ecosystem-screen-title">Personalize. Starts during wind down. Light colour and soundscape controls.</title>
                   <defs><image id="ecosystem-screen-source" href="../assets/work/aurora/aurora-app-control.png" width="1572" height="3968"/></defs>
                   <rect width="1572" height="3408" fill="#272238"/>
-                  <svg width="1572" height="700" viewBox="0 0 1572 700" overflow="hidden"><use href="#ecosystem-screen-source"/></svg>
-                  <svg y="700" width="1572" height="580" viewBox="0 820 1572 580" overflow="hidden"><use href="#ecosystem-screen-source"/></svg>
-                  <svg y="1280" width="1572" height="202" viewBox="0 1608 1572 202" overflow="hidden"><use href="#ecosystem-screen-source"/></svg>
-                  <rect x="96" y="1482" width="1380" height="195" fill="#322B46"/>
-                  <svg x="181" y="1504.5" width="150" height="150" viewBox="156 1880 200 200" overflow="hidden"><use href="#ecosystem-screen-source"/></svg>
-                  <svg x="446" y="1504.5" width="150" height="150" viewBox="421 1880 200 200" overflow="hidden"><use href="#ecosystem-screen-source"/></svg>
-                  <svg x="711" y="1504.5" width="150" height="150" viewBox="686 1880 200 200" overflow="hidden"><use href="#ecosystem-screen-source"/></svg>
-                  <svg x="976" y="1504.5" width="150" height="150" viewBox="951 1880 200 200" overflow="hidden"><use href="#ecosystem-screen-source"/></svg>
-                  <svg x="1241" y="1504.5" width="150" height="150" viewBox="1216 1880 200 200" overflow="hidden"><use href="#ecosystem-screen-source"/></svg>
-                  <svg y="1677" width="1572" height="490" viewBox="0 2150 1572 490" overflow="hidden"><use href="#ecosystem-screen-source"/></svg>
-                  <svg x="96" y="2167" width="1380" height="293" viewBox="96 0 1380 293" overflow="hidden">
-                    <rect x="96" width="1380" height="293" fill="#322B46"/>
-                    <svg x="198.4632" width="259.0737" height="293" viewBox="160 2640 336 380" overflow="hidden"><use href="#ecosystem-screen-source"/></svg>
-                    <svg x="582.4632" width="259.0737" height="293" viewBox="544 2640 336 380" overflow="hidden"><use href="#ecosystem-screen-source"/></svg>
-                    <svg x="966.4632" width="259.0737" height="293" viewBox="928 2640 336 380" overflow="hidden"><use href="#ecosystem-screen-source"/></svg>
-                    <svg x="1350.4632" width="259.0737" height="293" viewBox="1312 2640 336 380" overflow="hidden"><use href="#ecosystem-screen-source"/></svg>
+                  <svg width="1572" height="420" viewBox="0 0 1572 420" overflow="hidden"><use href="#ecosystem-screen-source"/></svg>
+                  <svg y="420" width="320" height="280" viewBox="0 420 320 280" overflow="hidden"><use href="#ecosystem-screen-source"/></svg>
+                  <text fill="#faf5ff" font-family="Montserrat, sans-serif" font-weight="600" font-size="64">
+                    <tspan x="352" y="597">Starts during wind down</tspan>
+                  </text>
+                  <rect x="96" y="728" width="1380" height="860" rx="72" fill="#322B46"/>
+                  <svg y="728" width="1572" height="170" viewBox="0 1624 1572 170" overflow="hidden"><use href="#ecosystem-screen-source"/></svg>
+                  <defs>
+                    <radialGradient id="lamp-fade">
+                      <stop offset="66%" stop-color="white"/>
+                      <stop offset="100%" stop-color="white" stop-opacity="0"/>
+                    </radialGradient>
+                    <mask id="lamp-glow-mask" maskUnits="userSpaceOnUse" x="466" y="864" width="640" height="440">
+                      <ellipse cx="786" cy="1084" rx="320" ry="220" fill="url(#lamp-fade)"/>
+                    </mask>
+                  </defs>
+                  <g mask="url(#lamp-glow-mask)">
+                    <svg x="466" y="864" width="640" height="440" viewBox="306 766 960 660" overflow="hidden"><use href="#ecosystem-screen-source"/></svg>
+                  </g>
+                  <g text-anchor="middle" font-family="DM Sans, sans-serif" font-size="48" fill="#ded5ec">
+                    <svg x="181" y="1310" width="150" height="150" viewBox="156 1880 200 200" overflow="hidden"><use href="#ecosystem-screen-source"/></svg>
+                    <text x="256" y="1530">Amber</text>
+                    <svg x="446" y="1310" width="150" height="150" viewBox="421 1880 200 200" overflow="hidden"><use href="#ecosystem-screen-source"/></svg>
+                    <text x="521" y="1530">Cream</text>
+                    <svg x="711" y="1310" width="150" height="150" viewBox="686 1880 200 200" overflow="hidden"><use href="#ecosystem-screen-source"/></svg>
+                    <text x="786" y="1530">Rose</text>
+                    <svg x="976" y="1310" width="150" height="150" viewBox="951 1880 200 200" overflow="hidden"><use href="#ecosystem-screen-source"/></svg>
+                    <text x="1051" y="1530">Lilac</text>
+                    <svg x="1241" y="1310" width="150" height="150" viewBox="1216 1880 200 200" overflow="hidden"><use href="#ecosystem-screen-source"/></svg>
+                    <text x="1316" y="1530">Ember</text>
+                  </g>
+                  <rect x="96" y="1644" width="1380" height="800" rx="72" fill="#322B46"/>
+                  <svg y="1644" width="1572" height="168" viewBox="0 2428 1572 168" overflow="hidden"><use href="#ecosystem-screen-source"/></svg>
+                  <svg x="96" y="1836" width="1380" height="360" viewBox="96 0 1380 360" overflow="hidden" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="48" fill="#ded5ec">
+                    <g transform="translate(294 0)">
+                      <svg x="-128" width="256" height="256" viewBox="160 2684 336 336" overflow="hidden"><use href="#ecosystem-screen-source"/></svg>
+                      <text y="326">Gentle rain</text>
+                    </g>
+                    <g transform="translate(622 0)">
+                      <svg x="-128" width="256" height="256" viewBox="544 2684 336 336" overflow="hidden"><use href="#ecosystem-screen-source"/></svg>
+                      <text y="326">Ocean waves</text>
+                    </g>
+                    <g transform="translate(950 0)">
+                      <svg x="-128" width="256" height="256" viewBox="928 2684 336 336" overflow="hidden"><use href="#ecosystem-screen-source"/></svg>
+                      <text y="326">Soft breeze</text>
+                    </g>
+                    <g transform="translate(1278 0)">
+                      <!-- The source carousel only shows the left half of Fireplace. -->
+                      <svg id="fireplace-half" x="-128" width="128" height="256" viewBox="1312 2684 160 336" preserveAspectRatio="none" overflow="hidden"><use href="#ecosystem-screen-source"/></svg>
+                      <use href="#fireplace-half" transform="scale(-1 1)"/>
+                      <text y="326">Fireplace</text>
+                    </g>
                   </svg>
-                  <svg y="2460" width="1572" height="948" viewBox="0 3020 1572 948" overflow="hidden"><use href="#ecosystem-screen-source"/></svg>
+                  <svg y="2208" width="1572" height="236" viewBox="0 3328 1572 236" overflow="hidden"><use href="#ecosystem-screen-source"/></svg>
+                  <svg y="3030" width="1572" height="378" viewBox="0 3590 1572 378" overflow="hidden"><use href="#ecosystem-screen-source"/></svg>
                 </svg>
+                <div class="blocked-apps">
+                  <strong>Apps to block with reflection</strong>
+                  <div class="blocked-list">
+                    <button type="button" aria-haspopup="dialog" class="add-apps"><span aria-hidden="true">+</span>Add more</button>
+                  </div>
+                </div>
+                <dialog class="app-picker" aria-labelledby="picker-title">
+                  <form method="dialog">
+                    <h3 id="picker-title">Apps to block with reflection</h3>
+                    <p>Choose apps for this sleep routine. This preview won’t change your device settings.</p>
+                    <label><input type="checkbox" checked> <svg class="app-icon" style="background:linear-gradient(160deg,#5937e4,#ea206d 55%,#ffaf32)" viewBox="0 0 48 48" aria-hidden="true"><g stroke="white" stroke-width="3" fill="none"><rect x="9" y="9" width="30" height="30" rx="9"/><circle cx="24" cy="24" r="7"/></g><circle cx="33" cy="15" r="2" fill="white"/></svg>Instagram</label>
+                    <label><input type="checkbox" checked> <svg class="app-icon" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#08080a"/><path d="M25 9h6q1 7 8 8v6q-5 0-8-3v10a10 10 0 1 1-9-10v6a4 4 0 1 0 3 4Z" fill="white" style="filter:drop-shadow(-1px -1px #25f4ee) drop-shadow(1px 1px #fe2c55)"/></svg>TikTok</label>
+                    <label><input type="checkbox" checked> <svg class="app-icon" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="white"/><rect x="6" y="12" width="36" height="24" rx="7" fill="#f03"/><path d="M21 18l10 6-10 6Z" fill="white"/></svg>YouTube</label>
+                    <label><input type="checkbox"> <svg class="app-icon" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#1677f2"/><path fill="white" d="M21 48V29h-6v-7h6v-5q0-12 14-9v6q-7-1-7 4v4h7l-1 7h-6v19Z"/></svg>Facebook</label>
+                    <label><input type="checkbox"> <svg class="app-icon" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="black"/><path d="M9 9h9l21 30h-9ZM38 9 10 39" stroke="white" stroke-width="2.7" fill="none"/></svg>X</label>
+                    <div><button value="cancel">Cancel</button><button value="apply">Done</button></div>
+                  </form>
+                </dialog>
               </div>
             </figure>
             <figure class="media ecosystem-dock">
@@ -241,7 +301,7 @@
         <figure class="media">
           <img class="shot" src="../assets/work/aurora/aurora-home-process-e3dfe7.png" alt="Home screen iterations with explorations of linear timelines, connected timelines, and clock-based routine visualizations below." width="2490" height="1466" loading="lazy" decoding="async">
         </figure>
-        <p>In testing, users found the list hard to follow and couldn’t tell they could change the routine. I explored linear and overlapping timelines, then chose a clock face. I wanted users to recognize the familiar act of setting an alarm on an iPhone and see bedtime as something they could adjust.</p>
+        <p>I explored linear and overlapping timelines before choosing the clock. I drew on the way users set an iPhone alarm to make adjusting bedtime feel familiar.</p>
         </article>
 
         <article id="onboarding" class="ideation-part">
@@ -259,22 +319,12 @@
         </article>
       </section>
 
-      <section id="outcomes" class="cs-sec">
-        <p class="section-label">Outcomes &amp; next steps</p>
-        <h2 class="cs-h">What we learned from the prototype</h2>
-        <p>In our final sessions, participants were curious about Aurora and excited by the prospect of using it themselves. We’d need to see how users use it over time to know whether it changes their sleep habits.</p>
-        <dl class="story-points">
-          <div><dt>Onboarding needed a clearer purpose</dt><dd>Early feedback showed that users didn’t know why they were setting goals. We added context about sleep schedules and explained Reflection during setup. Two details still caused confusion in the final prototype. A sample reflection looked editable, and someone wanted a picture of the lamp during pairing.</dd></div>
-          <div><dt>A pause didn’t guarantee reflection</dt><dd>One participant compared setting morning goals to a to-do list. In my second iteration, I removed that step and rewrote the prompt around one question. The team later added quick tags. I asked users whether the prompt made them pause and consider why they wanted their phone. One participant pointed out that they could type anything to get past it.</dd></div>
-          <div><dt>An open question</dt><dd>Would making the note optional give users more room to reflect, or make the prompt easier to dismiss? A follow-up study could compare the two versions over several nights and ask users what influenced their decision to rest or continue.</dd></div>
-        </dl>
-      </section>
-
       <section id="learnings" class="cs-sec">
         <p class="section-label">Learnings</p>
         <h2 class="cs-h">Lessons on teamwork and ownership</h2>
-        <p>Our team often disagreed about what set Aurora apart from Hatch or Brick and what a meaningful outcome would look like for users. I learned to ask my teammates what they thought users wanted from the experience and why. Their questions, in turn, pushed me to look beyond our initial findings and examine what was driving the behaviors we saw.</p>
-        <p>Delegating tasks was a challenge because we all felt passionate about the work. I learned that giving others clear ownership of a decision still leaves room for everyone’s input and in future projects, I know now to agree early on who owns each part of the experience and when we’ll review it together.</p>
+        <p>We disagreed about what set Aurora apart from Hatch or Brick and how we’d know we were helping users. I asked teammates which user needs they saw as most important and what led them there. Their questions pushed me to examine my own assumptions. Returning to what users wanted helped us agree on what mattered.</p>
+        <p>We sometimes struggled to delegate when several of us cared deeply about the same decision. I learned that clear ownership still leaves room for everyone’s input. In future projects, I’ll agree with teammates early on who owns each decision and when we’ll review it together.</p>
+        <p>I’d next test the full routine at home over several nights and mornings. I’d compare the routines users planned with when they actually put their phones down and got out of bed, then ask which cues helped and when they chose to override them.</p>
       </section>
     </main>
     <footer class="portfolio-footer portfolio-footer--project" aria-label="Contact">
@@ -283,7 +333,7 @@
     </footer>
   </div>
   <script src="../js/study-navigation.js"></script>
-  <script src="../js/aurora-case-study.js?v=preview-12"></script>
+  <script src="../js/aurora-case-study.js?v=app-picker-1"></script>
   <script src="../js/aurora-home-demo.js?v=phone-type-16"></script>
   <script src="../js/cursor.js"></script>
 </body>
